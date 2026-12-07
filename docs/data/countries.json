@@ -72,172 +72,176 @@
       }
     ],
     "total": 8603263,
-    "latest_period": "Oct 2026",
-    "latest_total": 254492,
+    "latest_period": "Nov 2026",
+    "latest_total": 261709,
     "brand_totals": [
       {
         "brand": "VW",
-        "total": 1709754
+        "total": 1759090
       },
       {
         "brand": "MERCEDES",
-        "total": 827069
+        "total": 855682
       },
       {
         "brand": "BMW",
-        "total": 781146
+        "total": 803785
       },
       {
         "brand": "SKODA",
-        "total": 695481
+        "total": 712709
       },
       {
         "brand": "AUDI",
-        "total": 658679
+        "total": 675691
       },
       {
         "brand": "SEAT",
-        "total": 488977
+        "total": 502248
       },
       {
         "brand": "OPEL",
-        "total": 450253
+        "total": 460287
       },
       {
         "brand": "FORD",
-        "total": 324310
+        "total": 332547
       },
       {
         "brand": "HYUNDAI",
-        "total": 302559
+        "total": 309335
       },
       {
         "brand": "TOYOTA",
-        "total": 262223
+        "total": 268353
       },
       {
         "brand": "DACIA",
-        "total": 225981
+        "total": 232531
       },
       {
         "brand": "KIA",
-        "total": 208335
+        "total": 214645
       },
       {
         "brand": "RENAULT",
-        "total": 195321
-      },
-      {
-        "brand": "FIAT",
-        "total": 191827
+        "total": 200887
       },
       {
         "brand": "PEUGEOT",
-        "total": 191628
+        "total": 196550
+      },
+      {
+        "brand": "FIAT",
+        "total": 196015
       },
       {
         "brand": "VOLVO",
-        "total": 182635
+        "total": 186738
       },
       {
         "brand": "CITROEN",
-        "total": 160736
+        "total": 165631
       },
       {
         "brand": "MAZDA",
-        "total": 142374
+        "total": 146149
       },
       {
         "brand": "TESLA",
-        "total": 121199
+        "total": 127491
       },
       {
         "brand": "MINI",
-        "total": 119424
+        "total": 123045
       },
       {
         "brand": "PORSCHE",
-        "total": 99037
+        "total": 101702
       },
       {
         "brand": "NISSAN",
-        "total": 98803
+        "total": 101384
       },
       {
         "brand": "MG",
-        "total": 86099
+        "total": 89913
       },
       {
         "brand": "BYD",
-        "total": 75631
+        "total": 83312
       },
       {
         "brand": "SUZUKI",
-        "total": 74505
+        "total": 75771
       },
       {
         "brand": "MITSUBISHI",
-        "total": 67659
+        "total": 68277
       },
       {
         "brand": "LAND ROVER",
-        "total": 41731
+        "total": 42798
       },
       {
         "brand": "JEEP",
-        "total": 39988
-      },
-      {
-        "brand": "SMART",
-        "total": 29400
+        "total": 40799
       },
       {
         "brand": "LEAPMOTOR",
-        "total": 27163
+        "total": 30291
+      },
+      {
+        "brand": "SMART",
+        "total": 30070
       },
       {
         "brand": "HONDA",
-        "total": 23554
+        "total": 24173
       },
       {
         "brand": "ALFA ROMEO",
-        "total": 19215
+        "total": 19503
       },
       {
         "brand": "LEXUS",
-        "total": 14381
+        "total": 14718
       },
       {
         "brand": "POLESTAR",
-        "total": 13609
+        "total": 14044
       },
       {
         "brand": "SUBARU",
-        "total": 13227
+        "total": 13588
       },
       {
         "brand": "XPENG",
-        "total": 11787
+        "total": 12996
       },
       {
         "brand": "DS",
-        "total": 8922
+        "total": 9000
       },
       {
         "brand": "GWM",
-        "total": 8377
+        "total": 8565
       },
       {
         "brand": "FERRARI",
-        "total": 5346
+        "total": 5440
       },
       {
         "brand": "KGM",
-        "total": 4490
+        "total": 5282
+      },
+      {
+        "brand": "GEELY",
+        "total": 4442
       },
       {
         "brand": "MAN",
-        "total": 4303
+        "total": 4419
       },
       {
         "brand": "SSANGYONG",
@@ -245,95 +249,91 @@
       },
       {
         "brand": "LAMBORGHINI",
-        "total": 3490
+        "total": 3544
       },
       {
         "brand": "JAGUAR",
         "total": 3344
       },
       {
-        "brand": "GEELY",
-        "total": 3248
+        "brand": "ALPINE",
+        "total": 2999
       },
       {
         "brand": "IVECO",
-        "total": 2889
-      },
-      {
-        "brand": "ALPINE",
-        "total": 2834
+        "total": 2938
       },
       {
         "brand": "LYNK & CO",
-        "total": 2104
+        "total": 2231
       },
       {
         "brand": "INEOS",
-        "total": 1748
+        "total": 1775
       },
       {
         "brand": "BENTLEY",
-        "total": 1737
+        "total": 1774
       },
       {
         "brand": "MASERATI",
-        "total": 1708
+        "total": 1727
+      },
+      {
+        "brand": "ASTON MARTIN",
+        "total": 1207
       },
       {
         "brand": "NIO",
         "total": 1201
       },
       {
-        "brand": "ASTON MARTIN",
-        "total": 1182
-      },
-      {
         "brand": "ROLLS ROYCE",
-        "total": 1053
+        "total": 1074
       },
       {
         "brand": "LOTUS",
-        "total": 1047
+        "total": 1068
       },
       {
         "brand": "LUCID",
-        "total": 820
-      },
-      {
-        "brand": "VINFAST",
-        "total": 635
+        "total": 846
       },
       {
         "brand": "JAECOO",
-        "total": 613
+        "total": 825
+      },
+      {
+        "brand": "VINFAST",
+        "total": 644
       },
       {
         "brand": "ZEEKR",
-        "total": 571
+        "total": 633
       },
       {
         "brand": "TOGG",
-        "total": 451
-      },
-      {
-        "brand": "FISKER",
-        "total": 404
+        "total": 472
       },
       {
         "brand": "CADILLAC",
-        "total": 398
+        "total": 415
+      },
+      {
+        "brand": "FISKER",
+        "total": 407
       },
       {
         "brand": "OMODA",
-        "total": 272
+        "total": 322
       },
       {
         "brand": "DEEPAL",
-        "total": 202
+        "total": 248
       },
       {
         "brand": "MAXUS",
-        "total": 190
+        "total": 192
       },
       {
         "brand": "MORGAN",
@@ -341,7 +341,7 @@
       },
       {
         "brand": "DONGFENG",
-        "total": 69
+        "total": 90
       },
       {
         "brand": "LADA",
@@ -353,7 +353,7 @@
       },
       {
         "brand": "JAC",
-        "total": 27
+        "total": 37
       },
       {
         "brand": "AIWAYS",
@@ -361,7 +361,7 @@
       },
       {
         "brand": "DENZA",
-        "total": 6
+        "total": 12
       },
       {
         "brand": "DAF TRUCKS",
@@ -375,51 +375,51 @@
     "origin_totals": [
       {
         "origin": "Germany",
-        "total": 4559641
+        "total": 4690726
       },
       {
         "origin": "France",
-        "total": 785422
-      },
-      {
-        "origin": "Japan",
-        "total": 696726
+        "total": 807598
       },
       {
         "origin": "Czechia",
-        "total": 695481
+        "total": 712709
+      },
+      {
+        "origin": "Japan",
+        "total": 712413
       },
       {
         "origin": "South Korea",
-        "total": 518960
-      },
-      {
-        "origin": "Spain",
-        "total": 488977
+        "total": 532838
       },
       {
         "origin": "USA",
-        "total": 487119
+        "total": 502505
       },
       {
-        "origin": "Italy",
-        "total": 220987
+        "origin": "Spain",
+        "total": 502248
       },
       {
         "origin": "China",
-        "total": 217623
+        "total": 235367
+      },
+      {
+        "origin": "Italy",
+        "total": 225625
       },
       {
         "origin": "Sweden",
-        "total": 196244
+        "total": 200782
       },
       {
         "origin": "United Kingdom",
-        "total": 171422
+        "total": 176241
       },
       {
         "origin": "Other",
-        "total": 4643
+        "total": 4733
       }
     ],
     "monthly_trends": {
@@ -461,7 +461,8 @@
         "Jul 2026",
         "Aug 2026",
         "Sep 2026",
-        "Oct 2026"
+        "Oct 2026",
+        "Nov 2026"
       ],
       "series": [
         {
@@ -504,7 +505,8 @@
             268068,
             212563,
             256774,
-            254492
+            254492,
+            261709
           ]
         }
       ],
@@ -517,77 +519,77 @@
       {
         "brand": "VW",
         "model": "GOLF",
-        "total": 288734
+        "total": 298117
       },
       {
         "brand": "VW",
         "model": "T-ROC",
-        "total": 226868
+        "total": 231967
       },
       {
         "brand": "VW",
         "model": "TIGUAN",
-        "total": 201693
+        "total": 208275
       },
       {
         "brand": "OPEL",
         "model": "CORSA",
-        "total": 148970
+        "total": 151537
       },
       {
         "brand": "SKODA",
         "model": "OCTAVIA",
-        "total": 144585
+        "total": 148058
       },
       {
         "brand": "BMW",
         "model": "X1",
-        "total": 141927
+        "total": 146767
       },
       {
         "brand": "VW",
         "model": "PASSAT",
-        "total": 139560
+        "total": 142714
       },
       {
         "brand": "MERCEDES",
         "model": "GLK, GLC",
-        "total": 125365
+        "total": 132197
       },
       {
         "brand": "MINI",
         "model": "MINI",
-        "total": 119424
+        "total": 123045
       },
       {
         "brand": "OPEL",
         "model": "ASTRA",
-        "total": 115112
+        "total": 116962
       },
       {
         "brand": "SEAT",
         "model": "LEON",
-        "total": 111573
-      },
-      {
-        "brand": "VW",
-        "model": "POLO",
-        "total": 108217
+        "total": 114239
       },
       {
         "brand": "AUDI",
         "model": "A6",
-        "total": 108180
+        "total": 111668
       },
       {
         "brand": "VW",
-        "model": "TRANSPORTER",
-        "total": 104208
+        "model": "POLO",
+        "total": 111407
       },
       {
         "brand": "BMW",
         "model": "3ER",
-        "total": 103096
+        "total": 106234
+      },
+      {
+        "brand": "VW",
+        "model": "TRANSPORTER",
+        "total": 106211
       }
     ],
     "powertrain": {
@@ -765,10 +767,10 @@
       {
         "q": "2026-Q3",
         "label": "Q3 2026",
-        "total": 92978
+        "total": 92979
       }
     ],
-    "total": 3770778,
+    "total": 3770779,
     "latest_period": "Nov 2026",
     "latest_total": 36075,
     "brand_totals": [
@@ -810,7 +812,7 @@
       },
       {
         "brand": "AUDI",
-        "total": 60290
+        "total": 60291
       },
       {
         "brand": "PEUGEOT",
@@ -934,7 +936,7 @@
       },
       {
         "brand": "GEELY",
-        "total": 1483
+        "total": 1484
       },
       {
         "brand": "ADRIA",
@@ -1644,7 +1646,7 @@
     "origin_totals": [
       {
         "origin": "Germany",
-        "total": 361335
+        "total": 361336
       },
       {
         "origin": "Japan",
@@ -1672,7 +1674,7 @@
       },
       {
         "origin": "China",
-        "total": 64884
+        "total": 64885
       },
       {
         "origin": "Spain",
@@ -1885,8 +1887,8 @@
             39744,
             28773,
             27240,
-            36965,
-            33125,
+            36966,
+            33126,
             36075
           ]
         }
@@ -1900,7 +1902,7 @@
       {
         "brand": "TESLA",
         "model": "MODEL Y",
-        "total": 45065
+        "total": 45066
       },
       {
         "brand": "KIA",
@@ -1910,7 +1912,7 @@
       {
         "brand": "TOYOTA",
         "model": "YARIS CROSS",
-        "total": 27242
+        "total": 27243
       },
       {
         "brand": "TOYOTA",
@@ -1960,7 +1962,7 @@
       {
         "brand": "VW",
         "model": "TIGUAN",
-        "total": 17332
+        "total": 17331
       },
       {
         "brand": "KIA",
@@ -1970,7 +1972,7 @@
       {
         "brand": "VOLVO",
         "model": "XC60",
-        "total": 16439
+        "total": 16440
       }
     ],
     "powertrain": {
@@ -1982,12 +1984,12 @@
       "shares": [
         {
           "body": "Hatchback",
-          "total": 215874,
+          "total": 215875,
           "pct": 31.9
         },
         {
           "body": "Estate",
-          "total": 237903,
+          "total": 237904,
           "pct": 35.2
         },
         {
@@ -2449,7 +2451,7 @@
             74487,
             52273,
             56269,
-            56347
+            56348
           ]
         }
       ]
@@ -2522,7 +2524,7 @@
             32611,
             21876,
             23668,
-            21698
+            21699
           ]
         },
         {
@@ -2779,7 +2781,7 @@
         }
       ]
     },
-    "ytd": 275375,
+    "ytd": 275376,
     "ytd_year": 2026
   },
   {
