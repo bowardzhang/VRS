@@ -767,28 +767,28 @@
       {
         "q": "2026-Q3",
         "label": "Q3 2026",
-        "total": 93033
+        "total": 93060
       }
     ],
-    "total": 3770833,
+    "total": 3770860,
     "latest_period": "Nov 2026",
-    "latest_total": 36152,
+    "latest_total": 36174,
     "brand_totals": [
       {
         "brand": "KIA",
-        "total": 118432
+        "total": 118433
       },
       {
         "brand": "VW",
-        "total": 113955
+        "total": 113964
       },
       {
         "brand": "TOYOTA",
-        "total": 109575
+        "total": 109578
       },
       {
         "brand": "VOLVO",
-        "total": 83435
+        "total": 83441
       },
       {
         "brand": "BMW",
@@ -796,7 +796,7 @@
       },
       {
         "brand": "SKODA",
-        "total": 79143
+        "total": 79145
       },
       {
         "brand": "RENAULT",
@@ -812,7 +812,7 @@
       },
       {
         "brand": "AUDI",
-        "total": 60308
+        "total": 60317
       },
       {
         "brand": "PEUGEOT",
@@ -820,11 +820,11 @@
       },
       {
         "brand": "MERCEDES",
-        "total": 54157
+        "total": 54163
       },
       {
         "brand": "FORD",
-        "total": 51769
+        "total": 51771
       },
       {
         "brand": "OPEL",
@@ -860,11 +860,11 @@
       },
       {
         "brand": "CUPRA",
-        "total": 18315
+        "total": 18320
       },
       {
         "brand": "BYD",
-        "total": 18257
+        "total": 18270
       },
       {
         "brand": "MG",
@@ -872,7 +872,7 @@
       },
       {
         "brand": "LAND ROVER",
-        "total": 12099
+        "total": 12105
       },
       {
         "brand": "MITSUBISHI",
@@ -884,7 +884,7 @@
       },
       {
         "brand": "PORSCHE",
-        "total": 10126
+        "total": 10127
       },
       {
         "brand": "JEEP",
@@ -920,7 +920,7 @@
       },
       {
         "brand": "JAECOO",
-        "total": 3695
+        "total": 3696
       },
       {
         "brand": "ALFA ROMEO",
@@ -932,11 +932,11 @@
       },
       {
         "brand": "OMODA",
-        "total": 1525
+        "total": 1526
       },
       {
         "brand": "GEELY",
-        "total": 1499
+        "total": 1501
       },
       {
         "brand": "ADRIA",
@@ -980,7 +980,7 @@
       },
       {
         "brand": "CARTHAGO",
-        "total": 561
+        "total": 562
       },
       {
         "brand": "WEINSBERG",
@@ -1646,11 +1646,11 @@
     "origin_totals": [
       {
         "origin": "Germany",
-        "total": 361369
+        "total": 361394
       },
       {
         "origin": "Japan",
-        "total": 200809
+        "total": 200812
       },
       {
         "origin": "France",
@@ -1658,31 +1658,31 @@
       },
       {
         "origin": "South Korea",
-        "total": 179570
+        "total": 179571
       },
       {
         "origin": "USA",
-        "total": 129572
+        "total": 129574
       },
       {
         "origin": "Sweden",
-        "total": 90688
+        "total": 90694
       },
       {
         "origin": "Czechia",
-        "total": 79143
+        "total": 79145
       },
       {
         "origin": "China",
-        "total": 64942
+        "total": 64959
       },
       {
         "origin": "Spain",
-        "total": 37157
+        "total": 37162
       },
       {
         "origin": "United Kingdom",
-        "total": 33210
+        "total": 33216
       },
       {
         "origin": "Italy",
@@ -1690,7 +1690,7 @@
       },
       {
         "origin": "Other",
-        "total": 12035
+        "total": 12036
       }
     ],
     "monthly_trends": {
@@ -1887,9 +1887,9 @@
             39744,
             28773,
             27240,
-            37020,
-            33169,
-            36152
+            37047,
+            33188,
+            36174
           ]
         }
       ],
@@ -1902,77 +1902,77 @@
       {
         "brand": "TESLA",
         "model": "MODEL Y",
-        "total": 45638
+        "total": 45739
       },
       {
         "brand": "KIA",
         "model": "PICANTO",
-        "total": 27608
+        "total": 27625
       },
       {
         "brand": "TOYOTA",
         "model": "YARIS CROSS",
-        "total": 27337
+        "total": 27360
       },
       {
         "brand": "TOYOTA",
         "model": "AYGO X",
-        "total": 26892
+        "total": 26949
       },
       {
         "brand": "KIA",
         "model": "NIRO",
-        "total": 24236
+        "total": 24241
       },
       {
         "brand": "TESLA",
         "model": "MODEL 3",
-        "total": 23087
+        "total": 23248
       },
       {
         "brand": "VOLVO",
         "model": "EX30",
-        "total": 20721
+        "total": 20756
       },
       {
         "brand": "FORD",
         "model": "KUGA",
-        "total": 19534
+        "total": 19558
       },
       {
         "brand": "HYUNDAI",
         "model": "KONA",
-        "total": 19060
+        "total": 19074
       },
       {
         "brand": "TOYOTA",
         "model": "YARIS",
-        "total": 19015
+        "total": 19029
       },
       {
         "brand": "VW",
         "model": "POLO",
-        "total": 18083
+        "total": 18091
       },
       {
         "brand": "PEUGEOT",
         "model": "208",
-        "total": 17855
+        "total": 17865
       },
       {
         "brand": "VW",
         "model": "TIGUAN",
-        "total": 17377
+        "total": 17410
       },
       {
         "brand": "KIA",
         "model": "EV3",
-        "total": 17196
+        "total": 17216
       },
       {
         "brand": "VOLVO",
         "model": "XC60",
-        "total": 16473
+        "total": 16495
       }
     ],
     "powertrain": {
@@ -1984,12 +1984,12 @@
       "shares": [
         {
           "body": "Hatchback",
-          "total": 215920,
+          "total": 215928,
           "pct": 31.9
         },
         {
           "body": "Estate",
-          "total": 237964,
+          "total": 237998,
           "pct": 35.2
         },
         {
@@ -1999,7 +1999,7 @@
         },
         {
           "body": "MPV",
-          "total": 185230,
+          "total": 185252,
           "pct": 27.4
         },
         {
@@ -2014,7 +2014,7 @@
         },
         {
           "body": "Other",
-          "total": 7205,
+          "total": 7209,
           "pct": 1.1
         }
       ],
@@ -2022,7 +2022,7 @@
     },
     "latest": {
       "period": "Nov 2026",
-      "total": 36152,
+      "total": 36174,
       "top_brands": [
         {
           "brand": "KIA",
@@ -2031,13 +2031,13 @@
         },
         {
           "brand": "VW",
-          "total": 3177,
+          "total": 3179,
           "yoy": -12.2
         },
         {
           "brand": "TOYOTA",
-          "total": 2441,
-          "yoy": 22.5
+          "total": 2444,
+          "yoy": 22.6
         },
         {
           "brand": "RENAULT",
@@ -2051,8 +2051,8 @@
         },
         {
           "brand": "VOLVO",
-          "total": 1653,
-          "yoy": -15.2
+          "total": 1657,
+          "yoy": -15.0
         },
         {
           "brand": "HYUNDAI",
@@ -2061,18 +2061,18 @@
         },
         {
           "brand": "FORD",
-          "total": 1593,
-          "yoy": 12.2
+          "total": 1595,
+          "yoy": 12.3
         },
         {
           "brand": "SKODA",
-          "total": 1456,
+          "total": 1457,
           "yoy": -48.3
         },
         {
           "brand": "AUDI",
-          "total": 1391,
-          "yoy": -34.4
+          "total": 1393,
+          "yoy": -34.3
         },
         {
           "brand": "TESLA",
@@ -2081,8 +2081,8 @@
         },
         {
           "brand": "MERCEDES",
-          "total": 1142,
-          "yoy": -14.2
+          "total": 1144,
+          "yoy": -14.0
         }
       ],
       "top_models": [
@@ -2134,7 +2134,7 @@
         {
           "brand": "FORD",
           "model": "KUGA",
-          "total": 480
+          "total": 481
         },
         {
           "brand": "KIA",
@@ -2235,7 +2235,7 @@
             12531,
             6139,
             6720,
-            5899
+            5902
           ]
         },
         {
@@ -2451,7 +2451,7 @@
             74487,
             52273,
             56269,
-            56397
+            56421
           ]
         }
       ]
@@ -2524,7 +2524,7 @@
             32611,
             21876,
             23668,
-            21707
+            21718
           ]
         },
         {
@@ -2704,7 +2704,7 @@
             8524,
             4206,
             6197,
-            4459
+            4461
           ]
         },
         {
@@ -2776,12 +2776,12 @@
             13745,
             12625,
             13977,
-            15478
+            15492
           ]
         }
       ]
     },
-    "ytd": 275430,
+    "ytd": 275457,
     "ytd_year": 2026
   },
   {
