@@ -218,6 +218,24 @@ def fetch_body_month(year: int, month: int, retries: int = 4) -> list[tuple[str,
     return []
 
 
+def write_profile(year: int, month: int) -> None:
+    import json
+    params = {
+        "$select": ("avg(catalogusprijs) as price,avg(massa_ledig_voertuig) as weight,"
+                    "count(catalogusprijs) as priced,count(massa_ledig_voertuig) as weighed,count(*) as n"),
+        "$where": ("voertuigsoort='Personenauto' AND "
+                   f"datum_eerste_toelating between '{year}{month:02d}01' and '{year}{month:02d}31'"),
+    }
+    with urllib.request.urlopen(RESOURCE + "?" + urllib.parse.urlencode(params), timeout=120) as response:
+        row, = json.load(response)
+    if not int(row["n"]) or not row.get("price") or not row.get("weight"):
+        raise ValueError(f"Missing RDW profile for {year}-{month:02d}")
+    profile = {"year": year, "month": month, "price": round(float(row["price"])),
+               "weight": round(float(row["weight"])), "priced": int(row["priced"]),
+               "weighed": int(row["weighed"]), "total": int(row["n"])}
+    (OUT_DIR / "rdw_profile.json").write_text(json.dumps(profile, indent=2), encoding="utf-8")
+
+
 def _load_keyed(path, cols) -> dict:
     """Load an incremental (year,month,*keys)->count CSV, keyed for replace-by-month."""
     data: dict = {}
@@ -322,6 +340,7 @@ def main() -> int:
     print(f"[write] {MODELS_CSV.relative_to(REPO_ROOT)} ({len(models)} brand/model rows)")
 
     ly, lm = max(data)[:2] if data else last_complete_month()
+    write_profile(ly, lm)
     latest = fetch_models_month(ly, lm)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     with MODELS_LATEST_CSV.open("w", encoding="utf-8", newline="") as fh:

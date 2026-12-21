@@ -48,11 +48,11 @@ ES_BODY = REPO_ROOT / "data" / "Spain" / "es_monthly_body.csv"
 NL_BODY = REPO_ROOT / "data" / "Netherlands" / "rdw_body_monthly.csv"
 ACEA_CSV = REPO_ROOT / "data" / "Europe" / "acea_market.csv"
 
-# ACEA country name -> (code, flag). The eight tier-1 markets keep their national
-# feeds; every other European market is filled from ACEA (tier 2: country total +
-# powertrain, no brand/model). Poland is here too (its national register can't
-# yield a comparable new-car series).
+# One market registry. CEPIK includes used imports, so it cannot replace Polish new-car totals.
 ACEA_META = {
+    "Germany": ("DE", "🇩🇪"), "Spain": ("ES", "🇪🇸"), "France": ("FR", "🇫🇷"),
+    "Netherlands": ("NL", "🇳🇱"), "Austria": ("AT", "🇦🇹"), "Finland": ("FI", "🇫🇮"),
+    "Sweden": ("SE", "🇸🇪"), "United Kingdom": ("UK", "🇬🇧"),
     "Belgium": ("BE", "🇧🇪"), "Bulgaria": ("BG", "🇧🇬"), "Croatia": ("HR", "🇭🇷"),
     "Cyprus": ("CY", "🇨🇾"), "Czechia": ("CZ", "🇨🇿"), "Denmark": ("DK", "🇩🇰"),
     "Estonia": ("EE", "🇪🇪"), "Greece": ("GR", "🇬🇷"), "Hungary": ("HU", "🇭🇺"),
@@ -156,7 +156,7 @@ def powertrain_for(code: str) -> dict:
             for r in csv.DictReader(fh):
                 if (int(r["year"]), int(r["month"])) >= BRAND_WINDOW_START:
                     agg[r["fuel"]] += int(r["count"])
-    elif code == "FR" and FR_PT.exists():
+    elif code == "FR" and FR_PT.exists() and not any(r[0] == "France" for r in _acea_rows()):
         # France open data is annual only — use the latest available year.
         rows = list(csv.DictReader(FR_PT.open(encoding="utf-8")))
         if not rows:
@@ -180,7 +180,9 @@ def powertrain_for(code: str) -> dict:
                       if lo != hi else f"{_MONTH_ABBR[lo[1]-1]} {lo[0]}")
     else:
         return {"has": False, "shares": []}
-    tot = sum(agg.values()) or 1
+    if not sum(agg.values()):
+        return {"has": False, "shares": []}
+    tot = sum(agg.values())
     order = POWERTRAIN_ORDER + [f for f in agg if f not in POWERTRAIN_ORDER]
     shares = [{"fuel": f, "total": agg[f], "pct": round(100 * agg[f] / tot, 1)}
               for f in order if agg.get(f)]
@@ -460,6 +462,11 @@ def _from_monthly(rows, code, name, flag, source, source_url, with_brands: bool)
     # latest complete quarter), so the headline KPI tracks the newest data.
     if month_total:
         ly, lm = max(month_total)
+        if all((ly, m) in month_total for m in range(1, lm + 1)):
+            core["ytd"] = sum(month_total[ly, m] for m in range(1, lm + 1))
+            core["ytd_year"] = ly
+            core["ytd_period"] = f"{MONTH_ABBR[lm - 1]} {ly}"
+        core["missing_months"] = [MONTH_ABBR[m-1] for m in range(1, lm) if (ly, m) not in month_total]
         core["latest_period"] = f"{MONTH_ABBR[lm - 1]} {ly}"
         core["latest_total"] = month_total[(ly, lm)]
         months = sorted(month_total)
@@ -505,6 +512,11 @@ def germany_core() -> dict:
     for b, t in bw.items():
         origins[origin(b)] += t
     core["has_brands"] = True
+    latest = site["latest"]
+    fuels = {"BEV": "bev", "PHEV": "plugin_hybrid", "Hybrid": "hybrid", "Petrol": "petrol", "Diesel": "diesel"}
+    core["powertrain"] = {"has": True, "period": core["latest_period"], "shares": [
+        {"fuel": label, "total": latest[field], "pct": round(100 * latest[field] / latest["total"], 1)}
+        for label, field in fuels.items() if latest.get(field)]}
     core["brand_window_label"] = _brand_window_label()
     core["brand_totals"] = [{"brand": b, "total": t} for b, t in sorted(bw.items(), key=lambda kv: -kv[1]) if b != "OTHER"]
     core["origin_totals"] = [{"origin": o, "total": t} for o, t in sorted(origins.items(), key=lambda kv: -kv[1])]
@@ -695,24 +707,75 @@ def latest_for(code: str) -> dict | None:
     return None
 
 
-def acea_tier2_cores() -> list:
-    """One total-only core per European market not covered by a national feed,
-    from the ACEA (PZPM) workbook. Powertrain + trends attach via the generic
-    loop (which now has an ACEA branch keyed by country code)."""
-    if not ACEA_CSV.exists():
-        return []
-    by_country: dict[str, list] = defaultdict(list)
-    for cty, y, m, rec in _acea_rows():
-        by_country[cty].append((y, m, rec["total"]))
-    cores = []
+def merge_markets(national, records, summary):
+    markets = {c["code"]: c for c in national}
+    reference = defaultdict(dict)
+    for name, year, month, row in records:
+        reference[name][year, month] = row
     for name, (code, flag) in ACEA_META.items():
-        rows = [(y, m, None, tot) for (y, m, tot) in by_country.get(name, [])]
+        rows = reference.get(name)
         if not rows:
             continue
-        core = _from_monthly(rows, code, name, flag, ACEA_SOURCE, ACEA_URL, with_brands=False)
-        core["tier"] = 2
-        cores.append(core)
-    return cores
+        y, m = max(rows)
+        period = f"{MONTH_ABBR[m-1]} {y}"
+        if code not in markets:
+            market = _from_monthly([(yy, mm, None, r["total"]) for (yy, mm), r in rows.items()],
+                                   code, name, flag, ACEA_SOURCE, ACEA_URL, with_brands=False)
+            if (summary.get("year"), summary.get("month")) == (y, m) and name in summary["ytd"]:
+                market.update(ytd=summary["ytd"][name], ytd_year=y, ytd_period=period)
+            markets[code] = market
+        else:
+            market = markets[code]
+            for q in reversed(market["quarters"]):
+                year, quarter = map(int, q["q"].split("-Q"))
+                months = [(year, i) for i in range(quarter * 3 - 2, quarter * 3 + 1)]
+                if all(k in rows for k in months):
+                    base = sum(rows[k]["total"] for k in months)
+                    if base:
+                        market["comparison"] = {"period": q["label"], "total": q["total"],
+                                                "reference": base, "gap_pct": round(100 * (q["total"] / base - 1), 2)}
+                    break
+        rec = rows[y, m]
+        total = sum(rec[k] for k in ACEA_FUEL)
+        if total and abs(total - rec["total"]) <= 3:
+            market["fuel_reference"] = {
+                "period": period, "has": True,
+                "shares": [{"fuel": fuel, "total": rec[k], "pct": round(100 * rec[k] / total, 1)}
+                           for k, fuel in ACEA_FUEL.items() if rec[k]]}
+        else:
+            print(f"::warning::{code} {period}: fuel sum {total} differs from {rec['total']}")
+    return sorted(markets.values(), key=lambda c: c["name"])
+
+
+def model_mix(code):
+    path = {"UK": UK_CSV.with_name("uk_model_fuel.csv"), "ES": ES_CSV.with_name("es_model_fuel_body.csv"),
+            "FI": FI_CSV.with_name("fi_model_fuel.csv")}.get(code)
+    if not path or not path.exists():
+        return None
+    key = "quarter" if code == "UK" else "month"
+    latest = (0, 0)
+    models = defaultdict(lambda: defaultdict(int))
+    bodies = defaultdict(lambda: defaultdict(int))
+    with path.open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            ym = int(r["year"]), int(r[key])
+            if ym > latest:
+                models.clear()
+                bodies.clear()
+                latest = ym
+            if ym == latest and r.get("body"):
+                bodies[r["body"]][r["fuel"]] += int(r["count"])
+            if ym == latest and r["model"]:
+                brand = r.get("brand", "")
+                label = (brand + " " + _clean_model(brand, r["model"])).strip() if brand else r["model"]
+                models[label][r["fuel"]] += int(r["count"])
+    if not models:
+        return None
+    year, p = latest
+    period = f"Q{p} {year}" if code == "UK" else f"{MONTH_ABBR[p-1]} {year}"
+    ranked = sorted(models.items(), key=lambda item: -sum(item[1].values()))
+    return {"period": period, "bodies": bodies, "rows": [{"model": model, "fuels": fuels, "total": sum(fuels.values())}
+                                       for model, fuels in ranked[:10]]}
 
 
 def main() -> int:
@@ -729,33 +792,59 @@ def main() -> int:
         csv_monthly_brands(AT_CSV, "AT", "Austria", "🇦🇹",
                            "Statistik Austria — Kfz-Neuzulassungen (OGD)",
                            "https://data.statistik.gv.at/web/catalog.jsp"),
-        csv_monthly_brands(PL_CSV, "PL", "Poland", "🇵🇱",
-                           "CEPIK — central vehicle register (open API)",
-                           "https://api.cepik.gov.pl/"),
         france_core(),
         sweden_core(),
         uk_core(),
     ):
         if core:
             countries.append(core)
-    for core in countries:
-        core["tier"] = 1
-    countries.extend(acea_tier2_cores())
+    summary = ACEA_CSV.with_name("acea_summary.json")
+    countries = merge_markets(countries, _acea_rows(),
+                              json.loads(summary.read_text(encoding="utf-8")) if summary.exists() else {})
     for core in countries:
         core["top_models"] = models_for(core["code"]) if core["has_brands"] else []
-        core["powertrain"] = powertrain_for(core["code"])
+        code = core["code"]
+        ref = core.pop("fuel_reference", None)
+        mix = model_mix(code)
+        if mix:
+            core["model_mix"] = mix
+        profile = NL_CSV.with_name("rdw_profile.json")
+        if code == "NL" and profile.exists():
+            core["profile"] = json.loads(profile.read_text(encoding="utf-8"))
+        counties = SE_CSV.with_name("se_counties.json")
+        if code == "SE" and counties.exists():
+            core["regional"] = json.loads(counties.read_text(encoding="utf-8"))
+        if code == "SE" and core.get("latest_period"):
+            label, year = core["latest_period"].split()
+            pt = _latest_powertrain(code, "month", int(year), MONTH_ABBR.index(label)+1)
+            pt["period"] = core["latest_period"]
+            core["powertrain"] = pt if pt["has"] else ref or powertrain_for(code)
+        elif code not in ("DE", "FI", "ES", "UK"):
+            core["powertrain"] = ref or powertrain_for(code)
         core["body"] = body_for(core["code"])
         if core["code"] != "DE" and core["has_brands"]:
             snap = latest_for(core["code"])
             if snap:
                 core["latest"] = snap
+                if snap["powertrain"]["has"]:
+                    if code == "ES" and ref:
+                        core["harmonised_mix"] = ref
+                    core["powertrain"] = {**snap["powertrain"], "period": snap["period"]}
+        if "powertrain" not in core:
+            core["powertrain"] = ref or powertrain_for(code)
+        if code in ("FI", "ES", "UK", "SE") and core["powertrain"].get("period") == core["latest_period"]:
+            fuel_total = sum(r["total"] for r in core["powertrain"]["shares"])
+            if fuel_total and fuel_total != core["latest_total"]:
+                core["fuel_base"] = fuel_total
+                print(f"::warning::{code}: fuel sample {fuel_total} vs registrations {core['latest_total']}")
         trends_for(core)
         # calendar year-to-date (latest year in the quarterly series)
-        if core["quarters"]:
+        if core["quarters"] and not core.get("monthly_trends"):
             latest_year = int(core["quarters"][-1]["q"][:4])
             core["ytd"] = sum(q["total"] for q in core["quarters"]
                               if int(q["q"][:4]) == latest_year)
             core["ytd_year"] = latest_year
+            core["ytd_period"] = core["quarters"][-1]["label"]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(countries, ensure_ascii=False, indent=2), encoding="utf-8")
     summary = ", ".join(

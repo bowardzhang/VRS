@@ -60,6 +60,11 @@ def main() -> int:
         "ytd_yoy": ytd_yoy,
         "series": series,
     }
+    summary = SRC.with_name("acea_summary.json")
+    if summary.exists():
+        data = json.loads(summary.read_text(encoding="utf-8"))
+        payload["manufacturers"] = {"period": f"{MONTHS[data['month']-1]} {data['year']}",
+                                    "regions": data["rankings"]}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[europe] wrote {OUT.relative_to(REPO_ROOT)} — latest "

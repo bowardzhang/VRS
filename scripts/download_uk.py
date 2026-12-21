@@ -39,9 +39,7 @@ UK_FUEL = {
     "Gas": "Other", "Other fuel types": "Other",
 }
 
-# DfT's current UK VEH0160 file (updated 15 July 2026).  This is the UK scope,
-# not df_VEH0160_GB.
-SRC = "https://assets.publishing.service.gov.uk/media/6a54d2eca6586e258d371d71/df_VEH0160_UK.csv"
+LISTING = "https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-files"
 _COL = re.compile(r"^(\d{4})\s*Q([1-4])$")
 
 
@@ -49,7 +47,11 @@ def fetch(retries: int = 4) -> str:
     delay = 3.0
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(SRC, headers={"User-Agent": "VRS/1.0"})
+            with urllib.request.urlopen(LISTING, timeout=60) as page:
+                link = re.search(rb'https://assets\.publishing\.service\.gov\.uk/media/[\w-]+/df_VEH0160_UK\.csv', page.read())
+            if not link:
+                raise ValueError("DfT listing has no VEH0160 UK file")
+            req = urllib.request.Request(link.group().decode(), headers={"User-Agent": "VRS/1.0"})
             with urllib.request.urlopen(req, timeout=180) as resp:
                 return resp.read().decode("latin-1")
         except Exception as exc:
@@ -106,14 +108,19 @@ def parse_models(text):
 def parse_models_quarterly(text):
     reader=csv.reader(io.StringIO(text)); header=next(reader); periods=_periods(header,since=MODELS_SINCE)
     bt_i=header.index("BodyType"); mk_i=header.index("Make"); gm_i=header.index("GenModel"); out={}
+    fuel_i = header.index("Fuel")
+    detail = {}
     for row in reader:
         if len(row)<=gm_i or row[bt_i].strip()!="Cars": continue
         mk=row[mk_i].strip().upper(); md=row[gm_i].strip().upper()
         if not mk or not md: continue
         for i,y,q in periods:
             c=_ival(row,i)
-            if c: out[(y,q,mk,md)]=out.get((y,q,mk,md),0)+c
-    return out
+            if c:
+                out[(y,q,mk,md)]=out.get((y,q,mk,md),0)+c
+                key = (y, q, mk, md, UK_FUEL.get(row[fuel_i].strip(), "Other"))
+                detail[key] = detail.get(key, 0) + c
+    return out, detail
 
 
 def parse_powertrain(text,from_year):
@@ -160,7 +167,11 @@ def main():
         w=csv.writer(fh); w.writerow(["year","quarter","brand","model","count"])
         if lyq:
             for (mk,md),c in sorted(lm.items(),key=lambda kv:-kv[1]): w.writerow([lyq[0],lyq[1],mk,md,c])
-    mq=parse_models_quarterly(text)
+    mq, detail = parse_models_quarterly(text)
+    with (OUT_DIR / "uk_model_fuel.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["year", "quarter", "brand", "model", "fuel", "count"])
+        w.writerows([*key, count] for key, count in sorted(detail.items()))
     with MODELS_QUARTERLY_CSV.open("w",encoding="utf-8",newline="") as fh:
         w=csv.writer(fh); w.writerow(["year","quarter","brand","model","count"])
         for (y,q,mk,md),c in sorted(mq.items(),key=lambda kv:(kv[0][0],kv[0][1],-kv[1])): w.writerow([y,q,mk,md,c])

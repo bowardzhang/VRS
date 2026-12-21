@@ -7,9 +7,9 @@ structured workbook. The ``Market (monthly)`` sheet lists every European market
 (EU27 + EFTA + UK) with the month's registrations split by power source
 (BEV / PHEV / HEV / other / petrol / diesel) and a total.
 
-VRS uses this as a *second tier*: the eight countries with their own open
-national feeds keep those (with brand/model detail); every other European market
-is filled from ACEA at country-total + powertrain level. ACEA data is © ACEA and
+VRS combines country totals and fuel breakdowns with national statistics.
+The latest workbook also supplies official YTD and regional manufacturer rankings.
+ACEA data is © ACEA and
 must be credited as the source wherever shown.
 
 Scrapes the PZPM per-year listing pages for the monthly .xlsx links, downloads
@@ -24,6 +24,8 @@ import csv
 import io
 import re
 import sys
+import json
+from datetime import date
 import time
 import urllib.request
 import zipfile
@@ -32,6 +34,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = REPO_ROOT / "data" / "Europe"
 OUT_CSV = OUT_DIR / "acea_market.csv"
+SUMMARY = OUT_DIR / "acea_summary.json"
+PL_ROOT = "/pl/Europa/EUROPA-REJESTRACJE-POJAZDOW/SAMOCHODY-OSOBOWE"
 
 BASE = "https://www.pzpm.org.pl"
 ROOT = "/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS"
@@ -115,7 +119,7 @@ def _get_text(path: str) -> str:
 
 def _scan_xlsx(html: str, into: dict) -> None:
     for path, mon, yr in re.findall(
-            r'(/en/content/download/\d+/\d+/file/Press_release_car_registrations_([A-Za-z]+)_(\d{4})\.xlsx)', html):
+            r'(/(?:en|pl)/content/download/\d+/\d+/file/Press_release_car_registrations_([A-Za-z]+)_(\d{4})\.xlsx)', html, re.I):
         i = MONTHS.get(mon.lower())
         if i:
             into[(int(yr), i)] = BASE + path
@@ -128,22 +132,53 @@ def discover_month_files() -> dict[tuple[int, int], str]:
         (y, m): _seed_url(p, y, m) for (y, m), p in SEED_FILES.items()}
     root_html = _get_text(ROOT)
     _scan_xlsx(root_html, found)
-    recent = {f"{ROOT}/Year-{y}" for y in (2025, 2026)}
+    recent = set()
     for yl in re.findall(r'"(' + re.escape(ROOT) + r'/Year-[0-9]+)"', root_html):
         recent.add(yl)
     for yl in sorted(recent):
         _scan_xlsx(_get_text(yl), found)
         time.sleep(0.1)
+    # The Polish edition also publishes attachments inside monthly articles.
+    listing = _get_text(PL_ROOT)
+    _scan_xlsx(listing, found)
+    articles = set(re.findall(r'href="(' + re.escape(PL_ROOT) + r'/[^"/]+-20\d{2}\d?)"', listing))
+    for article in sorted(articles):
+        if not article.startswith(PL_ROOT + "/Rok-"):
+            _scan_xlsx(_get_text(article), found)
+            time.sleep(0.1)
     return found
 
 
-def parse_workbook(blob: bytes, file_year: int, month: int) -> list[tuple]:
+def parse_summary(wb, year, month):
+    ytd = {}
+    for row in wb["Market (year-to-date)"].iter_rows(min_row=6, values_only=True):
+        if row[0] and row[0] not in AGGREGATES and isinstance(row[19], (int, float)):
+            ytd[row[0].strip()] = round(row[19])
+    rankings = {}
+    for region in ("EU", "EU + EFTA + UK"):
+        entries = []
+        for row in wb["Manufacturer " + region].iter_rows(min_row=6):
+            if not row[0].value or not isinstance(row[3].value, (int, float)):
+                continue
+            entries.append({"name": re.sub(r"\d+$", "", row[0].value.strip()),
+                            "parent": bool(row[0].font.bold), "units": round(row[3].value),
+                            "share": round(row[1].value, 2), "ytd": round(row[8].value),
+                            "yoy": round(row[5].value, 1) if isinstance(row[5].value, (int, float)) else None})
+        if not entries:
+            raise ValueError(f"No manufacturers for {region}")
+        rankings[region] = sorted(entries, key=lambda r: -r["units"])
+    return {"year": year, "month": month, "ytd": ytd, "rankings": rankings}
+
+
+def parse_workbook(blob: bytes, file_year: int, month: int, *, summary=None) -> list[tuple]:
     """Parse the Market (monthly) sheet, returning both the current month and the
     year-earlier month: [(year, month, country, rec, is_current)]."""
     import openpyxl
     wb = openpyxl.load_workbook(io.BytesIO(blob), read_only=True, data_only=True)
     ws = wb["Market (monthly)"] if "Market (monthly)" in wb.sheetnames else wb[wb.sheetnames[0]]
     rows = list(ws.iter_rows(values_only=True))
+    if rows[4][1] != file_year or rows[4][19] != file_year:
+        raise ValueError("Unexpected ACEA year or columns")
     out = []
     for r in rows[5:]:
         name = r[0]
@@ -168,6 +203,14 @@ def parse_workbook(blob: bytes, file_year: int, month: int) -> list[tuple]:
         prior = rec_for(PRIOR_COLS)
         if prior["total"] > 0:
             out.append((file_year - 1, month, name, prior, False))
+    if not out:
+        raise ValueError("No country rows in workbook")
+    if summary is not None:
+        try:
+            summary.update(parse_summary(wb, file_year, month))
+        except (KeyError, IndexError, ValueError, TypeError) as exc:
+            print(f"::warning::ACEA {file_year}-{month:02d} supplementary sheets unavailable: {exc}", file=sys.stderr)
+    wb.close()
     return out
 
 
@@ -198,11 +241,16 @@ def main() -> int:
     new = sorted(k for k in available if k not in known_file_months or k in refresh)
     print(f"[acea] {len(available)} file(s) available; {len(new)} to fetch")
 
+    latest = json.loads(SUMMARY.read_text(encoding="utf-8")) if SUMMARY.exists() else None
     for (fy, fm) in new:
         try:
-            recs = parse_workbook(_get(available[(fy, fm)]), fy, fm)
-        except Exception as exc:  # noqa: BLE001
-            print(f"  {fy}-{fm:02d}: parse failed ({exc}), skipping", file=sys.stderr)
+            want_summary = not latest or (fy, fm) >= (latest["year"], latest["month"])
+            extra = {} if want_summary else None
+            recs = parse_workbook(_get(available[(fy, fm)]), fy, fm, summary=extra)
+            if extra:
+                latest = extra
+        except (OSError, ValueError, KeyError, zipfile.BadZipFile) as exc:
+            print(f"::warning::ACEA {fy}-{fm:02d}: {exc}", file=sys.stderr)
             continue
         n_cur = 0
         for (y, m, name, rec, is_current) in recs:
@@ -217,6 +265,10 @@ def main() -> int:
         time.sleep(0.3)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if not existing:
+        raise RuntimeError("No ACEA market data")
+    if latest:
+        SUMMARY.write_text(json.dumps(latest, ensure_ascii=False, indent=2), encoding="utf-8")
     with OUT_CSV.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
@@ -224,6 +276,12 @@ def main() -> int:
             row = existing[key][0]
             w.writerow({f: row[f] for f in FIELDS})
     months = sorted({(k[0], k[1]) for k in existing})
+    y, m = months[-1]
+    if (date.today() - date(y, m, 1)).days > 75:
+        print(f"::warning::Latest European market data is {y}-{m:02d}", file=sys.stderr)
+    for i in range(1, m):
+        if (y, i) not in months:
+            print(f"::warning::Missing European market month {y}-{i:02d}", file=sys.stderr)
     print(f"[write] {OUT_CSV.relative_to(REPO_ROOT)} ({len(existing)} rows, "
           f"{len(months)} months {months[0][0]}-{months[0][1]:02d}..{months[-1][0]}-{months[-1][1]:02d})")
     return 0

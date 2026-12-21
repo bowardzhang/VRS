@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Bake parsed JSON into static pages and install the UK dual-frequency trend UI."""
 from __future__ import annotations
+import json
 import re
+from html import escape
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent; DOCS=ROOT/'docs'
 BLOCKS={'germany-data':DOCS/'data'/'germany.json','brand-logos':DOCS/'data'/'brand_logos.json','countries-data':DOCS/'data'/'countries.json','suppliers-geo':DOCS/'data'/'suppliers_geo.json','europe-data':DOCS/'data'/'europe.json'}
@@ -23,9 +25,56 @@ def install_monthly_ui(html):
     if draw in html:html=html.replace(draw,draw_new,1)
     return html
 
+def build_coverage(countries):
+    path = DOCS / "data-sources.html"
+    html = path.read_text(encoding="utf-8")
+    start = html.index("    <h1>")
+    end = html.index("  </footer>", start)
+    rows = []
+    for c in countries:
+        pt = c.get("powertrain", {})
+        detail = [name for name, available in (
+            ("Brands", c["has_brands"]), ("Models", c["top_models"]),
+            ("Models by fuel", c.get("model_mix")), ("Body", c["body"]["has"]),
+            ("Segments", c["code"] == "DE"), ("Price & weight", c.get("profile")),
+            ("Counties", c.get("regional"))) if available]
+        link = f'<a href="{escape(c["source_url"])}">{escape(c["source"])}</a>'
+        if c.get("quarterly_source_url"):
+            link += f' · <a href="{escape(c["quarterly_source_url"])}">Quarterly detail</a>'
+        if c.get("comparison"):
+            link += " · ACEA"
+        rows.append(f'<tr><td class="ctry">{c["flag"]} {escape(c["name"])}</td>'
+                    f'<td class="cad">{escape(c["latest_period"])}</td>'
+                    f'<td class="cad">{escape(pt.get("period", "–"))}</td>'
+                    f'<td>{", ".join(detail) or "–"}</td><td>{escape(c["window"])}</td><td>{link}</td></tr>')
+    content = """    <h1>Market coverage &amp; methodology</h1>
+    <p class="sub">One row per passenger-car market. Dates refer to the latest available observation for each metric.</p>
+  </header>
+  <section class="card">
+    <h2>Country coverage</h2>
+    <p class="note">National registrations take precedence. European statistics supply missing breakdowns, not additional vehicles. Quarterly comparisons require all three months or a published quarter.</p>
+    <div class="tbl-scroll"><table><thead><tr><th>Market</th><th>Registrations</th><th>Fuel mix</th>
+      <th>Additional detail</th><th>Quarter range</th><th>References</th></tr></thead>
+    <tbody>
+""" + "\n".join(rows) + """
+    </tbody></table></div>
+  </section>
+  <div class="callout">Quarter ranges can contain gaps. Published year-to-date totals can include months without individual records.
+    UK monthly data is provisional; quarterly model figures are official. Fuel categories differ across markets.
+    Cross-checks compare the latest matching complete quarter with the European benchmark; a difference does not establish an error.</div>
+  <footer class="site">
+    <p>© ACEA via <a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">PZPM</a>
+    and <a href="https://data.ecb.europa.eu/data/datasets/CAR">ECB</a>. Regional manufacturer figures are not assigned to individual countries.
+    <a href="index.html">← Back to the European overview</a></p>
+"""
+    path.write_text(html[:start] + content + html[end:], encoding="utf-8")
+
+
 def main():
     if not (DOCS/'data'/'germany.json').exists():return 1
     payloads={k:p.read_text(encoding='utf-8') for k,p in BLOCKS.items() if p.exists()}
+    if "countries-data" in payloads:
+        build_coverage(json.loads(payloads["countries-data"]))
     for name in PAGES:
         path=DOCS/name
         if not path.exists():continue

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data sources & coverage · European car registrations</title>
+<title>Market coverage · European car registrations</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -70,231 +70,55 @@
   <header>
     <p class="eyebrow">Methodology</p>
     <a class="back" href="index.html">← Back to European overview</a>
-    <h1>Data sources &amp; coverage</h1>
-    <p class="sub">Where each country's new-passenger-car registration figures come from, how granular they are,
-      and whether brand, model and powertrain detail is available. Every source below is official and free /
-      open; the dashboard normalises them to complete calendar quarters so countries can be compared side by side.</p>
+    <h1>Market coverage &amp; methodology</h1>
+    <p class="sub">One row per passenger-car market. Dates refer to the latest available observation for each metric.</p>
   </header>
-
   <section class="card">
-    <h2>Countries in this dashboard</h2>
-    <p class="note">Eight national registers are integrated. "Native cadence" is how often the source publishes;
-      the trend charts aggregate everything to complete quarters. "History" is how far back this dashboard holds
-      the series.</p>
-    <div class="tbl-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Country</th>
-            <th>Source</th>
-            <th>Access</th>
-            <th>Native<br>cadence</th>
-            <th>Brand</th>
-            <th>Model</th>
-            <th>Power&shy;train</th>
-            <th>History</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ctry"><span class="fl">🇩🇪</span>Germany</td>
-            <td><a href="https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz10/fz10_gentab.html" target="_blank" rel="noopener">KBA table FZ 10.1</a>
-              <span class="pub">Kraftfahrt-Bundesamt</span></td>
-            <td>Monthly Excel/CSV</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td class="cad">Sep 2023 →<span class="cell-sub">brand/model detail</span></td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇬🇧</span>United Kingdom</td>
-            <td><a href="https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-files" target="_blank" rel="noopener">DfT table VEH0160</a>
-              <span class="pub">Department for Transport</span></td>
-            <td>Bulk CSV</td>
-            <td class="cad">Quarterly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td class="cad">2019 →<span class="cell-sub">source from 2001</span></td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇪🇸</span>Spain</td>
-            <td><a href="https://www.dgt.es/menusecundario/dgt-en-cifras/" target="_blank" rel="noopener">DGT matriculaciones (microdatos)</a>
-              <span class="pub">Dirección General de Tráfico</span></td>
-            <td>Monthly microdata</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td class="cad">Sep 2023 →<span class="cell-sub">record-level, per month</span></td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇫🇮</span>Finland</td>
-            <td><a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/" target="_blank" rel="noopener">Traficom PxWeb open data</a>
-              <span class="pub">Traficom / Statistics Finland</span></td>
-            <td>JSON API (PxWeb)</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td class="cad">2019 →</td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇳🇱</span>Netherlands</td>
-            <td><a href="https://opendata.rdw.nl/" target="_blank" rel="noopener">RDW open data (dataset m9d7-ebf2)</a>
-              <span class="pub">Rijksdienst voor het Wegverkeer</span></td>
-            <td>Socrata SoQL API</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark no">✗</span><span class="cell-sub">see note 1</span></td>
-            <td class="cad">2019 →</td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇦🇹</span>Austria</td>
-            <td><a href="https://data.statistik.gv.at/web/catalog.jsp" target="_blank" rel="noopener">Statistik Austria OGD (Pkw-Neuzulassungen)</a>
-              <span class="pub">Statistik Austria</span></td>
-            <td>Open CSV cube</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark yes">✓</span></td>
-            <td><span class="mark no">✗</span><span class="cell-sub">see note 4</span></td>
-            <td><span class="mark no">✗</span></td>
-            <td class="cad">2019 →<span class="cell-sub">source from 2000</span></td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇸🇪</span>Sweden</td>
-            <td><a href="https://www.statistikdatabasen.scb.se/" target="_blank" rel="noopener">SCB PxWeb (table PersBilarDrivMedel)</a>
-              <span class="pub">Statistics Sweden / Trafikanalys</span></td>
-            <td>JSON API (PxWeb)</td>
-            <td class="cad">Monthly</td>
-            <td><span class="mark no">✗</span><span class="cell-sub">see note 5</span></td>
-            <td><span class="mark no">✗</span></td>
-            <td><span class="mark yes">✓</span><span class="cell-sub">monthly</span></td>
-            <td class="cad">2019 →<span class="cell-sub">totals + fuel</span></td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇫🇷</span>France</td>
-            <td><a href="https://www.insee.fr/fr/statistiques/serie/010756763" target="_blank" rel="noopener">INSEE series 010756763</a> + SDES
-              <span class="pub">INSEE / SDES (Ministère de la Transition écologique)</span></td>
-            <td>API + open data</td>
-            <td class="cad">Monthly<span class="cell-sub">totals only</span></td>
-            <td><span class="mark no">✗</span><span class="cell-sub">see note 2</span></td>
-            <td><span class="mark no">✗</span></td>
-            <td><span class="mark part">◐</span><span class="cell-sub">annual, note 3</span></td>
-            <td class="cad">2019 →<span class="cell-sub">national total</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="legend">
-      <span><span class="mark yes">✓</span> available &amp; shown</span>
-      <span><span class="mark part">◐</span> partial (coarser cadence)</span>
-      <span><span class="mark no">✗</span> not available / not integrated</span>
-    </div>
-    <ol class="fn">
-      <li><b>Netherlands powertrain</b> — the RDW register does record fuel type, but in a separate companion
-        dataset. It is not yet joined into this dashboard, so powertrain is shown as unavailable for the Netherlands.</li>
-      <li><b>France brand &amp; model</b> — not published as open data. Make/model registration figures for France
-        are only available commercially (e.g. AAA&nbsp;Data), so the dashboard shows national totals only.</li>
-      <li><b>France powertrain</b> — a national annual fuel-mix is published by SDES; there is no free monthly or
-        per-brand powertrain split, so France's powertrain is annual and country-wide only.</li>
-      <li><b>Austria model / powertrain</b> — the open OGD cube is make-level only; model and powertrain splits
-        are not part of it, so Austria is shown at brand level.</li>
-      <li><b>Sweden brand / model</b> — SCB's open table gives monthly totals and a fuel split, but not makes;
-        Trafikanalys releases brand-level figures only as spreadsheets, so Sweden is shown as totals + monthly
-        powertrain.</li>
-    </ol>
+    <h2>Country coverage</h2>
+    <p class="note">National registrations take precedence. European statistics supply missing breakdowns, not additional vehicles. Quarterly comparisons require all three months or a published quarter.</p>
+    <div class="tbl-scroll"><table><thead><tr><th>Market</th><th>Registrations</th><th>Fuel mix</th>
+      <th>Additional detail</th><th>Quarter range</th><th>References</th></tr></thead>
+    <tbody>
+<tr><td class="ctry">🇦🇹 Austria</td><td class="cad">Nov 2026</td><td class="cad">Aug 2026</td><td>Brands</td><td>Q1 2019 – Q3 2026</td><td><a href="https://data.statistik.gv.at/web/catalog.jsp">Statistik Austria — Kfz-Neuzulassungen (OGD)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇧🇪 Belgium</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇧🇬 Bulgaria</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇭🇷 Croatia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇨🇾 Cyprus</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇨🇿 Czechia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇩🇰 Denmark</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇪🇪 Estonia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇫🇮 Finland</td><td class="cad">Nov 2026</td><td class="cad">Nov 2026</td><td>Brands, Models, Models by fuel</td><td>Q1 2019 – Q3 2026</td><td><a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/">Traficom / Statistics Finland (PxWeb open data)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇫🇷 France</td><td class="cad">Nov 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2019 – Q3 2026</td><td><a href="https://www.insee.fr/fr/statistiques/serie/010756763">INSEE / SDES (BDM series 010756763, national totals)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇩🇪 Germany</td><td class="cad">Nov 2026</td><td class="cad">Nov 2026</td><td>Brands, Models, Segments</td><td>Q4 2023 – Q3 2026</td><td><a href="https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz10/fz10_gentab.html">Kraftfahrt-Bundesamt (KBA), table FZ 10.1</a> · ACEA</td></tr>
+<tr><td class="ctry">🇬🇷 Greece</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇭🇺 Hungary</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇮🇸 Iceland</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇮🇪 Ireland</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇮🇹 Italy</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇱🇻 Latvia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇱🇹 Lithuania</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇱🇺 Luxembourg</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇲🇹 Malta</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇳🇱 Netherlands</td><td class="cad">Nov 2026</td><td class="cad">Aug 2026</td><td>Brands, Models, Body, Price & weight</td><td>Q1 2019 – Q3 2026</td><td><a href="https://opendata.rdw.nl/">RDW open data (Socrata dataset m9d7-ebf2)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇳🇴 Norway</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇵🇱 Poland</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇵🇹 Portugal</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇷🇴 Romania</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇸🇰 Slovakia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇸🇮 Slovenia</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇪🇸 Spain</td><td class="cad">Nov 2026</td><td class="cad">Nov 2026</td><td>Brands, Models, Models by fuel, Body</td><td>Q4 2023 – Q3 2026</td><td><a href="https://www.dgt.es/menusecundario/dgt-en-cifras/">DGT microdatos de matriculaciones (mensual)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇸🇪 Sweden</td><td class="cad">Nov 2026</td><td class="cad">Nov 2026</td><td>Counties</td><td>Q1 2019 – Q3 2026</td><td><a href="https://www.statistikdatabasen.scb.se/">Statistics Sweden (SCB) / Trafikanalys (PxWeb open data)</a> · ACEA</td></tr>
+<tr><td class="ctry">🇨🇭 Switzerland</td><td class="cad">Aug 2026</td><td class="cad">Aug 2026</td><td>–</td><td>Q1 2025 – Q1 2026</td><td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">ACEA — new-car registrations (via PZPM)</a></td></tr>
+<tr><td class="ctry">🇬🇧 United Kingdom</td><td class="cad">Nov 2026</td><td class="cad">Q2 2026</td><td>Brands, Models, Models by fuel</td><td>Q1 2019 – Q2 2026</td><td><a href="https://www.gov.uk/government/statistics/developing-faster-indicators-of-transport-activity">UK DfT VEH9902 (monthly provisional) + VEH0160 (quarterly official detail)</a> · <a href="https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-files">Quarterly detail</a> · ACEA</td></tr>
+    </tbody></table></div>
   </section>
-
-  <section class="card">
-    <h2>Countries without free <em>brand-level</em> open data</h2>
-    <p class="note">Markets where <b>brand/model</b> detail isn't published as a free, machine-readable dataset.
-      They are still shown on the dashboard at <b>country total + powertrain</b> level via the ACEA workbook
-      (second tier, below) — only the make/model breakdown is missing.</p>
-    <div class="tbl-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Country</th>
-            <th>What's published</th>
-            <th>Why it's excluded</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ctry"><span class="fl">🇮🇹</span>Italy</td>
-            <td>Monthly registration counts, and brand/model breakdowns, exist — but through industry
-              bodies (<a href="https://www.anfia.it/" target="_blank" rel="noopener">ANFIA</a>,
-              <a href="https://www.unrae.it/" target="_blank" rel="noopener">UNRAE</a>) and the
-              Ministero delle Infrastrutture e dei Trasporti / Motorizzazione.</td>
-            <td>No free, bulk, machine-readable feed. Brand/model figures are sold commercially (ANFIA, UNRAE),
-              and the Motorizzazione portal is interactive-only with no downloadable open dataset. ISTAT's
-              "Immatricolazioni" series is business demography (new firms), not vehicle registrations.</td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇵🇱</span>Poland</td>
-            <td>The <a href="https://api.cepik.gov.pl/" target="_blank" rel="noopener">CEPIK</a> open register API
-              exposes make/model on individual vehicle records, and industry monthly totals are published by
-              <a href="https://www.pzpm.org.pl/" target="_blank" rel="noopener">PZPM</a> / SAMAR (commercial).</td>
-            <td>CEPIK's first-registration date covers every vehicle newly entered in Poland — new sales <b>and</b>
-              the very large used-import market that dominates it — with no clean "new car" filter and no
-              server-side aggregation. So it can't yield a new-registration-by-brand series comparable to the
-              other countries, and the record-level API is heavily rate-limited.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>European coverage (ACEA)</h2>
-    <p class="note">Two pan-European sources round out the eight national feeds above. The national feeds are the
-      first tier (with brand/model detail); ACEA fills every other European market as a second tier
-      (country total + powertrain, no brand/model).</p>
-    <div class="tbl-scroll">
-      <table>
-        <thead>
-          <tr><th>Source</th><th>What's shown</th><th>Access</th><th>Cadence</th><th>Note</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="ctry"><span class="fl">🇪🇺</span>Euro area total</td>
-            <td><a href="https://data.ecb.europa.eu/data/datasets/CAR" target="_blank" rel="noopener">ECB Data Portal, dataset CAR</a>
-              — euro-area headline total <span class="pub">ACEA figures, redistributed by the ECB</span></td>
-            <td>SDMX / CSV API</td>
-            <td class="cad">Monthly<span class="cell-sub">aggregate</span></td>
-            <td>Euro-area total only, shown on the overview.</td>
-          </tr>
-          <tr>
-            <td class="ctry"><span class="fl">🇪🇺</span>All markets<br>(2nd tier)</td>
-            <td><a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS" target="_blank" rel="noopener">ACEA monthly workbook, via PZPM</a>
-              — every European market (EU27 + EFTA + UK), total + powertrain
-              <span class="pub">© ACEA (Polish assoc. PZPM mirror)</span></td>
-            <td>.xlsx download</td>
-            <td class="cad">Monthly<span class="cell-sub">total + powertrain</span></td>
-            <td>Fills the ~23 markets without a national feed (Italy, Poland, Belgium, Norway, …). No brand/model.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note" style="margin-top:12px">ACEA's richer PDF press releases also break registrations down by manufacturer
-      group, but that is published only under a "reproduction not permitted without prior written consent" notice, so
-      it is <b>not</b> reproduced here. The euro-area aggregate (ECB) and the per-market workbook (PZPM) are shown with
-      attribution to <a href="https://www.acea.auto/" target="_blank" rel="noopener">ACEA</a> as the source.</p>
-  </section>
-
-  <div class="callout">
-    <b>Other European markets.</b> A few more countries not listed here — for example Norway, Belgium, Denmark and
-    Ireland — also publish open registration data through their national registers or statistics offices, and are
-    candidates for future integration. Italy is the notable large market where no free machine-readable feed is
-    currently available. If you know of an open source we've missed, corrections are welcome.
-  </div>
-
+  <div class="callout">Quarter ranges can contain gaps. Published year-to-date totals can include months without individual records.
+    UK monthly data is provisional; quarterly model figures are official. Fuel categories differ across markets.
+    Cross-checks compare the latest matching complete quarter with the European benchmark; a difference does not establish an error.</div>
   <footer class="site">
-    <p>Each figure is sourced directly from the official national register or statistics office linked above and
-      refreshed monthly via an automated pipeline. Brand names are canonicalised across registers for comparability.
-      <a href="index.html">← Back to the European overview</a></p>
+    <p>© ACEA via <a href="https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS">PZPM</a>
+    and <a href="https://data.ecb.europa.eu/data/datasets/CAR">ECB</a>. Regional manufacturer figures are not assigned to individual countries.
+    <a href="index.html">← Back to the European overview</a></p>
   </footer>
 </div>
 

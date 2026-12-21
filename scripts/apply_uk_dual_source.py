@@ -37,6 +37,9 @@ def main():
     quarterly=uk.get('latest') or {}; quarterly_period=quarterly.get('period',uk.get('latest_period')); quarterly_total=quarterly.get('total',uk.get('latest_total'))
     if quarterly:quarterly.update({'status':'official','granularity':'quarterly','source':'DfT VEH0160'})
     label=f'{MONTHS[m-1]} {y}'
+    current = {mm: value for yy, mm, value in rows if yy == y}
+    if len(current) == m:
+        uk.update(ytd=sum(current.values()), ytd_year=y, ytd_period=label)
     uk['latest_period']=label; uk['latest_total']=total; uk['latest_status']='provisional'; uk['latest_granularity']='monthly'
     uk['monthly_latest']={'period':label,'year':y,'month':m,'total':total,'status':'provisional','granularity':'monthly','source':'DfT VEH9902','source_url':MONTHLY_URL,'powertrain':monthly_powertrain(y,m)}
     uk['monthly_trends']={'labels':[f'{MONTHS[mm-1]} {yy}' for yy,mm,_ in rows],'series':[{'name':'Registrations','values':[v for _,_,v in rows]}],'status':'provisional','granularity':'monthly','source':'DfT VEH9902'}

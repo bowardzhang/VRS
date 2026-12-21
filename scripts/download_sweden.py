@@ -69,10 +69,10 @@ def month_codes(start: tuple[int, int], end: tuple[int, int]) -> list[str]:
     return out
 
 
-def fetch(periods: list[str], retries: int = 4) -> dict:
+def fetch(periods: list[str], retries: int = 4, *, regions=None) -> dict:
     query = {
         "query": [
-            {"code": "Region", "selection": {"filter": "item", "values": ["00"]}},
+            {"code": "Region", "selection": {"filter": "item", "values": regions or ["00"]}},
             {"code": "Drivmedel", "selection": {"filter": "item", "values": FUEL_CODES}},
             {"code": "Tid", "selection": {"filter": "item", "values": periods}},
         ],
@@ -94,6 +94,27 @@ def fetch(periods: list[str], retries: int = 4) -> dict:
             time.sleep(delay)
             delay *= 2
     return {}
+
+
+def write_counties(year, month):
+    with urllib.request.urlopen(API, timeout=60) as response:
+        region = next(v for v in json.load(response)["variables"] if v["code"] == "Region")
+    names = {k: v for k, v in zip(region["values"], region["valueTexts"])
+             if k.isdigit() and len(k) == 2 and k != "00" and v.lower().endswith(" county")
+             and not v.lower().startswith("former ")}
+    if not names:
+        raise ValueError("SCB county metadata unavailable")
+    data = fetch([f"{year}M{month:02d}"], regions=list(names))
+    counts = defaultdict(lambda: defaultdict(int))
+    for row in data["data"]:
+        code, fuel, _ = row["key"]
+        value = row["values"][0]
+        if value.isdigit():
+            counts[names[code]][SE_FUEL[fuel]] += int(value)
+    if not counts:
+        raise ValueError("SCB county breakdown unavailable")
+    with (OUT_DIR / "se_counties.json").open("w", encoding="utf-8") as fh:
+        json.dump({"year": year, "month": month, "counties": counts}, fh, ensure_ascii=False, indent=2)
 
 
 def main() -> int:
@@ -127,6 +148,7 @@ def main() -> int:
         totals[(y, m)] += cnt
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    write_counties(*max(totals))
     with TOTAL_CSV.open("w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["year", "month", "total"])

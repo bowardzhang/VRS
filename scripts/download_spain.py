@@ -17,6 +17,7 @@ Writes (all incremental, keyed by month):
   data/Spain/es_monthly_brands.csv     (year,month,brand,count)
   data/Spain/es_monthly_models.csv     (year,month,brand,model,count)
   data/Spain/es_monthly_powertrain.csv (year,month,fuel,count)
+  data/Spain/es_model_fuel_body.csv    (year,month,brand,model,fuel,body,count)
 """
 from __future__ import annotations
 
@@ -38,6 +39,7 @@ BRANDS_CSV = OUT_DIR / "es_monthly_brands.csv"
 MODELS_CSV = OUT_DIR / "es_monthly_models.csv"
 POWERTRAIN_CSV = OUT_DIR / "es_monthly_powertrain.csv"
 BODY_CSV = OUT_DIR / "es_monthly_body.csv"
+DETAIL_CSV = OUT_DIR / "es_model_fuel_body.csv"
 
 # CARROCERIA (field 49, offset 430:434) holds the EU body-type code
 # (Directive 2007/46/EC Annex II). Like the EU codes generally it has NO
@@ -73,7 +75,7 @@ def month_range(a, b):
 
 
 def fetch_month(year: int, month: int, retries: int = 3):
-    """Return (brands, models, fuels) counters for NEW turismos, or None if 404."""
+    """Return individual and joint counters for NEW turismos, or None if 404."""
     url = URL.format(y=year, m=month)
     delay = 3.0
     for attempt in range(retries):
@@ -98,6 +100,7 @@ def fetch_month(year: int, month: int, retries: int = 3):
     models: dict[tuple[str, str], int] = defaultdict(int)
     fuels: dict[str, int] = defaultdict(int)
     bodies: dict[str, int] = defaultdict(int)
+    detail = defaultdict(int)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         name = z.namelist()[0]
         with z.open(name) as raw:
@@ -112,9 +115,12 @@ def fetch_month(year: int, month: int, retries: int = 3):
                 brands[brand] += 1
                 if model:
                     models[(brand, model)] += 1
-                fuels[FUEL.get(line[93:94], "Other")] += 1
-                bodies[ES_BODY.get(line[430:434].strip(), "Other")] += 1
-    return brands, models, fuels, bodies
+                fuel = FUEL.get(line[93:94], "Other")
+                body = ES_BODY.get(line[430:434].strip(), "Other")
+                fuels[fuel] += 1
+                bodies[body] += 1
+                detail[brand, model, fuel, body] += 1
+    return brands, models, fuels, bodies, detail
 
 
 def _load(path, keycols):
@@ -143,6 +149,7 @@ def main() -> int:
     model_rows = _load(MODELS_CSV, 4)
     fuel_rows = _load(POWERTRAIN_CSV, 3)
     body_rows = _load(BODY_CSV, 3)
+    detail_rows = _load(DETAIL_CSV, 6)
 
     have = sorted({(int(k[0]), int(k[1])) for k in brand_rows})
     body_have = {(int(k[0]), int(k[1])) for k in body_rows}
@@ -164,10 +171,14 @@ def main() -> int:
         if res is None:
             print(f"  {y}-{m:02d}: not published yet, skipping")
             continue
-        brands, models, fuels, bodies = res
-        for d in (brand_rows, model_rows, fuel_rows, body_rows):
+        brands, models, fuels, bodies, detail = res
+        if not detail:
+            raise ValueError(f"Empty DGT passenger-car extract for {y}-{m:02d}")
+        for d in (brand_rows, model_rows, fuel_rows, body_rows, detail_rows):
             for k in [kk for kk in d if int(kk[0]) == y and int(kk[1]) == m]:
                 del d[k]
+        for key, c in detail.items():
+            detail_rows[(str(y), str(m), *key)] = [y, m, *key, c]
         for b, c in brands.items():
             brand_rows[(str(y), str(m), b)] = [y, m, b, c]
         for (b, mo), c in models.items():
@@ -191,6 +202,7 @@ def main() -> int:
     write(MODELS_CSV, ["year", "month", "brand", "model", "count"], model_rows)
     write(POWERTRAIN_CSV, ["year", "month", "fuel", "count"], fuel_rows)
     write(BODY_CSV, ["year", "month", "body", "count"], body_rows)
+    write(DETAIL_CSV, ["year", "month", "brand", "model", "fuel", "body", "count"], detail_rows)
     print(f"[write] {BRANDS_CSV.relative_to(REPO_ROOT)} ({len(brand_rows)}), "
           f"models ({len(model_rows)}), powertrain ({len(fuel_rows)}), "
           f"body ({len(body_rows)})")

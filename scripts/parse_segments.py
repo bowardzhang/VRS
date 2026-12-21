@@ -84,7 +84,7 @@ def _first_number(row) -> float | None:
     return None
 
 
-def parse_fz11(path: Path, *, dump: bool = False) -> dict[str, float]:
+def parse_fz11(path: Path, *, dump: bool = False, detail=None) -> dict[str, float]:
     """Return {segment label: monthly total} for one FZ 11 workbook."""
     wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
     ws = _pick_sheet(wb)
@@ -100,6 +100,7 @@ def parse_fz11(path: Path, *, dump: bool = False) -> dict[str, float]:
                       file=sys.stderr)
 
     segs: dict[str, float] = {}
+    models = {}
     for row in rows:
         label = _label(row).upper()
         if not label or GRAND_TOTAL in label:
@@ -109,6 +110,12 @@ def parse_fz11(path: Path, *, dump: bool = False) -> dict[str, float]:
             val = _first_number(row)
             if seg and val is not None:
                 segs[seg] = val
+                if detail is not None and len(row) > 7 and isinstance(row[4], (float, int)):
+                    detail[seg] = {"models": sorted(models.items(), key=lambda pair: -pair[1])[:3],
+                                   "business": row[7] if isinstance(row[7], (float, int)) else None}
+            models = {}
+        elif len(row) > 4 and row[2] and row[2] != "SONSTIGE" and isinstance(row[4], (float, int)):
+            models[str(row[2]).strip()] = row[4]
     return segs
 
 
@@ -128,7 +135,8 @@ def main() -> int:
             continue
         year, month = int(m.group(1)), int(m.group(2))
         try:
-            segs = parse_fz11(path, dump=(idx == len(files) - 1))
+            detail = {}
+            segs = parse_fz11(path, dump=(idx == len(files) - 1), detail=detail)
         except Exception as exc:  # noqa: BLE001
             print(f"[segments] ERROR parsing {path.name}: {exc}", file=sys.stderr)
             continue
@@ -144,7 +152,7 @@ def main() -> int:
                 cat = "Other"
             cats[cat] = cats.get(cat, 0) + total
         if cats:
-            month_cats.append({"year": year, "month": month, "cats": cats})
+            month_cats.append({"year": year, "month": month, "cats": cats, "segments": segs, "detail": detail})
 
     if not month_cats:
         print("[segments] no segments parsed; leaving germany.json unchanged")
@@ -160,7 +168,9 @@ def main() -> int:
     ]
 
     site = json.loads(SITE_JSON.read_text(encoding="utf-8"))
-    site["segment_trends"] = {"labels": labels, "series": series}
+    site["segment_trends"] = {"labels": labels, "series": series,
+                              "latest_detail": month_cats[-1]["detail"],
+                              "segments": [mo["segments"] for mo in month_cats]}
     SITE_JSON.write_text(json.dumps(site, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[segments] wrote segment_trends: {len(labels)} months, "
           f"categories {present}")

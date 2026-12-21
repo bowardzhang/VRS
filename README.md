@@ -18,10 +18,7 @@
 
 ---
 
-VRS downloads, parses and publishes **new-vehicle registration statistics** across Europe as a self-contained static website, in two tiers:
-
-- **Tier 1 — national feeds** with full brand / model / powertrain detail: Germany, France, Spain, Netherlands, Finland, Austria, Sweden (monthly) and the UK (quarterly).
-- **Tier 2 — pan-European** country totals + powertrain for every other European market, from the ACEA monthly workbook (via PZPM), plus the euro-area aggregate (ACEA via the ECB Data Portal).
+VRS publishes European **new passenger-car registrations** in a single alphabetical market selector. Each country is counted once. National totals take priority; European data supplies missing metrics and a same-quarter benchmark. Dates are shown per metric. Regional manufacturer rankings and euro-area totals appear only in the all-market view and never enter the sum of selected countries.
 
 It also **estimates per-component supplier installation rates** (cockpit SoC, ADAS SoC, front radar, power semiconductor, LiDAR) by joining registration counts with a hand-curated model-to-platform mapping.
 
@@ -31,7 +28,7 @@ It also **estimates per-component supplier installation rates** (cockpit SoC, AD
 
 ## Coverage
 
-### Tier 1 — national feeds (brand / model detail)
+### National inputs
 
 | Country | Source | Frequency | Detail level | Open data? |
 |---------|--------|:---------:|--------------|:----------:|
@@ -44,15 +41,15 @@ It also **estimates per-component supplier installation rates** (cockpit SoC, AD
 | SE Sweden | [SCB](https://www.scb.se/) | monthly | total, powertrain | Y |
 | GB United Kingdom | [DfT VEH0160](https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-files) | quarterly | brand, model, fuel | Y |
 
-> **Note**: the UK is quarterly at source and lags the monthly markets by up to a quarter; it joins the cross-country views automatically once DfT publishes the quarter.
+> UK monthly registrations and zero-emission counts are provisional; quarterly vehicle and fuel details are official. Model-by-fuel history starts with the available quarterly file for the UK and with refreshed months for Finland and Spain. Fuel classifications vary: conventional hybrids may be grouped with petrol/diesel. Dutch prices are list prices, not transaction prices.
 
-### Tier 2 — pan-European (total + powertrain)
+### European inputs
 
 Markets without an open national brand feed are filled from ACEA, at country-total + powertrain level (© ACEA — credited as the source wherever shown):
 
 | Source | Coverage | Frequency | Detail level |
 |--------|----------|:---------:|--------------|
-| [ACEA via PZPM](https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS) | 23 European markets incl. Italy, Belgium, Poland, Norway, Switzerland… | monthly | country total + powertrain |
+| [ACEA via PZPM](https://www.pzpm.org.pl/en/Europe/EUROPE-Registrations-of-vehicles/PASSENGER-CARS) | 31 markets | monthly | country total, YTD, powertrain and regional manufacturer rankings |
 | [ACEA via ECB Data Portal](https://data.ecb.europa.eu/) | euro-area aggregate | monthly | total only |
 
 Italy, for example, is covered here (total + powertrain) even though it has no open monthly brand-level feed.
@@ -122,7 +119,7 @@ KBA .xlsx ---download--> data/Germany/fz10_YYYY_MM.xlsx
 | `scripts/download_uk.py` | Fetch DfT quarterly data |
 | `scripts/download_austria.py` | Fetch Austria monthly brand data |
 | `scripts/download_sweden.py` | Fetch SCB totals + powertrain |
-| `scripts/download_pzpm_acea.py` | Fetch the ACEA all-Europe workbook (via PZPM) — Tier 2 |
+| `scripts/download_pzpm_acea.py` | Discover English and Polish PZPM releases and parse all four ACEA worksheets |
 | `scripts/download_ecb_eu.py` | Fetch the euro-area aggregate (ACEA via ECB) |
 | `scripts/download_poland.py` | CEPIK reference only — conflates new + used, not wired in |
 | `scripts/check_updates.py` | Detect per-country data advances; build the email report |
@@ -159,6 +156,7 @@ python scripts/download_finland.py --last 3
 
 # Build multi-country core
 python scripts/build_countries.py
+python scripts/apply_uk_dual_source.py
 python scripts/build_europe.py
 
 # Build the Q2 report
@@ -207,6 +205,10 @@ Registration data (c) respective national authorities (KBA, DGT, INSEE, RDW, Tra
 自动下载并分析欧洲多国月度乘用车注册数据，生成自助式数据看板，并提供季度深度分析报告。
 
 ### 支持的市场
+
+首页按国家合并展示，不按来源分组。国家统计优先，缺失的动力结构由欧洲统计补充，指标分别标明日期。季度只比较完整季度；缺月不补零，官方年内累计可能包含没有月度明细的月份。全选时显示区域厂商排名，不将集团和旗下品牌重复相加。覆盖页由 `build_site.py` 根据各国数据生成。
+
+德国提供原始细分市场和主要车型；英国、芬兰、西班牙提供车型与动力交叉统计；西班牙另有车身与动力交叉表；荷兰提供平均目录价和空车重量；瑞典提供分地区注册量及纯电占比。芬兰按官方乘用车总量统计，单列的露营车仅在与品牌明细差额完全一致时计入未分类，不归给任何品牌。
 
 | 国家 | 数据来源 | 更新频率 | 内容粒度 |
 |------|----------|:--------:|----------|

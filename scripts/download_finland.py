@@ -57,8 +57,6 @@ MONTHS = {
     "July": 7, "August": 8, "September": 9, "October": 10, "November": 11,
     "December": 12,
 }
-# Aggregate rows that are not individual makes.
-SKIP_MAKES = {"Passenger cars total", "Campervans total"}
 
 
 def last_complete_month() -> tuple[int, int]:
@@ -107,12 +105,12 @@ def parse_wide(text: str, lo: tuple[int, int], hi: tuple[int, int]) -> dict:
         if len(parts) == 2 and parts[0].isdigit() and parts[1] in MONTHS:
             periods.append((i, (int(parts[0]), MONTHS[parts[1]])))
     data: dict[tuple[int, int, str], int] = {}
+    totals = {}
+    campers = {}
     for row in reader:
         if len(row) < 4:
             continue
         make = row[1].strip()
-        if make in SKIP_MAKES:
-            continue
         for i, (y, m) in periods:
             if (y, m) < lo or (y, m) > hi:
                 continue
@@ -123,22 +121,39 @@ def parse_wide(text: str, lo: tuple[int, int], hi: tuple[int, int]) -> dict:
                 cnt = int(raw.replace(" ", ""))
             except ValueError:
                 continue
-            if cnt:
+            if make == "Passenger cars total":
+                totals[y, m] = cnt
+            elif make == "Campervans total":
+                campers[y, m] = cnt
+            elif cnt:
                 data[(y, m, make.upper())] = cnt
+    # Campervans are a separate, unbranded part of the published passenger-car total.
+    by_month = defaultdict(int)
+    for (y, m, _), count in data.items():
+        by_month[y, m] += count
+    for ym, total in totals.items():
+        gap = total - by_month[ym]
+        if gap > 0 and gap == campers.get(ym):
+            key = (*ym, "OTHER")
+            data[key] = data.get(key, 0) + gap
+        elif gap:
+            raise ValueError(f"Unreconciled Traficom total for {ym}: difference {gap}")
     return data
 
 
-def _models_csv_text(retries: int = 4) -> str:
+def _models_csv_text(retries: int = 4, *, by_fuel: bool = False) -> str:
     """Fetch the by-Model table (050) CSV: models × the last 40 months."""
     query = {
         "query": [
             {"code": "Alue", "selection": {"filter": "item", "values": ["MA1"]}},
             {"code": "Mallisarja", "selection": {"filter": "all", "values": ["*"]}},
             {"code": "Käyttövoima", "selection": {"filter": "item", "values": ["YH"]}},
-            {"code": "Kuukausi", "selection": {"filter": "top", "values": ["40"]}},
+            {"code": "Kuukausi", "selection": {"filter": "top", "values": ["2" if by_fuel else "40"]}},
         ],
         "response": {"format": "csv"},
     }
+    if by_fuel:
+        query["query"][2]["selection"] = {"filter": "all", "values": ["*"]}
     body = json.dumps(query).encode("utf-8")
     delay = 2.0
     for attempt in range(retries):
@@ -155,6 +170,33 @@ def _models_csv_text(retries: int = 4) -> str:
             time.sleep(delay)
             delay *= 2
     return ""
+
+
+def write_model_fuel() -> None:
+    reader = csv.reader(io.StringIO(_models_csv_text(by_fuel=True)))
+    header = next(reader)
+    periods = {i: (int(h[:4]), int(h[-2:])) for i, h in enumerate(header) if re.fullmatch(r"\d{4}M\d{2}", h)}
+    counts = defaultdict(int)
+    for row in reader:
+        if not _is_model_label(row[1].strip()) or row[2].strip() == "Total":
+            continue
+        for i, (year, month) in periods.items():
+            if row[i].isdigit() and int(row[i]):
+                counts[year, month, row[1].strip().upper(), FI_FUEL.get(row[2].strip(), "Other")] += int(row[i])
+    if not counts:
+        raise ValueError("No Finnish model/fuel records")
+    path = OUT_DIR / "fi_model_fuel.csv"
+    refreshed = {key[:2] for key in counts}
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                ym = int(r["year"]), int(r["month"])
+                if ym not in refreshed:
+                    counts[(*ym, r["model"], r["fuel"])] = int(r["count"])
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["year", "month", "model", "fuel", "count"])
+        writer.writerows([*key, count] for key, count in sorted(counts.items()))
 
 
 def _is_model_label(label: str) -> bool:
@@ -398,6 +440,7 @@ def main() -> int:
 
     models_monthly = fetch_models_monthly(models_text)
     write_models_monthly(models_monthly)
+    write_model_fuel()
     print(f"[write] {MODELS_MONTHLY_CSV.relative_to(REPO_ROOT)} ({len(models_monthly)} rows)")
 
     mc, latest = fetch_models_latest()

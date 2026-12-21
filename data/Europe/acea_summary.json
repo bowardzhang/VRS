@@ -1,0 +1,795 @@
+{
+  "year": 2026,
+  "month": 8,
+  "ytd": {
+    "Austria": 212140,
+    "Belgium": 288250,
+    "Bulgaria": 35573,
+    "Croatia": 54573,
+    "Cyprus": 9324,
+    "Czechia": 167673,
+    "Denmark": 131761,
+    "Estonia": 13071,
+    "Finland": 49946,
+    "France": 1078322,
+    "Germany": 1965024,
+    "Greece": 102370,
+    "Hungary": 95929,
+    "Ireland": 121956,
+    "Italy": 1128768,
+    "Latvia": 15641,
+    "Lithuania": 32902,
+    "Luxembourg": 33948,
+    "Malta": 5395,
+    "Netherlands": 228760,
+    "Poland": 414143,
+    "Portugal": 169323,
+    "Romania": 86142,
+    "Slovakia": 56712,
+    "Slovenia": 47431,
+    "Spain": 818201,
+    "Sweden": 183119,
+    "Iceland": 9342,
+    "Norway": 96464,
+    "Switzerland": 151589,
+    "United Kingdom": 1388736
+  },
+  "rankings": {
+    "EU": [
+      {
+        "name": "Volkswagen Group",
+        "parent": true,
+        "units": 183617,
+        "share": 25.93,
+        "ytd": 1998648,
+        "yoy": -3.2
+      },
+      {
+        "name": "Stellantis",
+        "parent": true,
+        "units": 99145,
+        "share": 14.0,
+        "ytd": 1202515,
+        "yoy": 3.3
+      },
+      {
+        "name": "Volkswagen",
+        "parent": false,
+        "units": 72715,
+        "share": 10.27,
+        "ytd": 790638,
+        "yoy": -3.9
+      },
+      {
+        "name": "Renault Group",
+        "parent": true,
+        "units": 66456,
+        "share": 9.38,
+        "ytd": 781285,
+        "yoy": -4.3
+      },
+      {
+        "name": "Toyota Group",
+        "parent": true,
+        "units": 53968,
+        "share": 7.62,
+        "ytd": 530503,
+        "yoy": 1.0
+      },
+      {
+        "name": "BMW Group",
+        "parent": true,
+        "units": 52696,
+        "share": 7.44,
+        "ytd": 524246,
+        "yoy": 0.8
+      },
+      {
+        "name": "Hyundai Group",
+        "parent": true,
+        "units": 52561,
+        "share": 7.42,
+        "ytd": 534670,
+        "yoy": -10.4
+      },
+      {
+        "name": "Toyota",
+        "parent": false,
+        "units": 50376,
+        "share": 7.11,
+        "ytd": 495085,
+        "yoy": 0.7
+      },
+      {
+        "name": "Skoda",
+        "parent": false,
+        "units": 48458,
+        "share": 6.84,
+        "ytd": 511997,
+        "yoy": 5.3
+      },
+      {
+        "name": "BMW",
+        "parent": false,
+        "units": 45121,
+        "share": 6.37,
+        "ytd": 440372,
+        "yoy": 2.4
+      },
+      {
+        "name": "Mercedes-Benz",
+        "parent": true,
+        "units": 40737,
+        "share": 5.75,
+        "ytd": 373055,
+        "yoy": 7.2
+      },
+      {
+        "name": "Renault",
+        "parent": false,
+        "units": 35455,
+        "share": 5.01,
+        "ytd": 436371,
+        "yoy": 3.5
+      },
+      {
+        "name": "Audi",
+        "parent": false,
+        "units": 30626,
+        "share": 4.32,
+        "ytd": 355661,
+        "yoy": -11.8
+      },
+      {
+        "name": "Dacia",
+        "parent": false,
+        "units": 30402,
+        "share": 4.29,
+        "ytd": 337240,
+        "yoy": -12.6
+      },
+      {
+        "name": "Peugeot",
+        "parent": false,
+        "units": 29978,
+        "share": 4.23,
+        "ytd": 372949,
+        "yoy": 3.2
+      },
+      {
+        "name": "Kia",
+        "parent": false,
+        "units": 29761,
+        "share": 4.2,
+        "ytd": 287016,
+        "yoy": 12.4
+      },
+      {
+        "name": "Hyundai",
+        "parent": false,
+        "units": 22800,
+        "share": 3.22,
+        "ytd": 247654,
+        "yoy": -29.1
+      },
+      {
+        "name": "Citroen",
+        "parent": false,
+        "units": 21611,
+        "share": 3.05,
+        "ytd": 241236,
+        "yoy": 10.8
+      },
+      {
+        "name": "BYD",
+        "parent": true,
+        "units": 20845,
+        "share": 2.94,
+        "ytd": 177752,
+        "yoy": 129.4
+      },
+      {
+        "name": "Opel/Vauxhall",
+        "parent": false,
+        "units": 20288,
+        "share": 2.86,
+        "ytd": 223321,
+        "yoy": -5.7
+      },
+      {
+        "name": "Geely Group",
+        "parent": true,
+        "units": 19804,
+        "share": 2.8,
+        "ytd": 205047,
+        "yoy": 23.5
+      },
+      {
+        "name": "Fiat",
+        "parent": false,
+        "units": 17790,
+        "share": 2.51,
+        "ytd": 233626,
+        "yoy": 23.9
+      },
+      {
+        "name": "Cupra",
+        "parent": false,
+        "units": 17399,
+        "share": 2.46,
+        "ytd": 165901,
+        "yoy": 2.5
+      },
+      {
+        "name": "Ford",
+        "parent": true,
+        "units": 16637,
+        "share": 2.35,
+        "ytd": 171670,
+        "yoy": -16.1
+      },
+      {
+        "name": "SAIC Motor",
+        "parent": true,
+        "units": 15510,
+        "share": 2.19,
+        "ytd": 163707,
+        "yoy": 20.8
+      },
+      {
+        "name": "Chery Automobile",
+        "parent": true,
+        "units": 14048,
+        "share": 1.98,
+        "ytd": 116318,
+        "yoy": 200.6
+      },
+      {
+        "name": "Tesla",
+        "parent": true,
+        "units": 12547,
+        "share": 1.77,
+        "ytd": 142165,
+        "yoy": 52.7
+      },
+      {
+        "name": "Seat",
+        "parent": false,
+        "units": 10641,
+        "share": 1.5,
+        "ytd": 128713,
+        "yoy": -12.6
+      },
+      {
+        "name": "Mazda",
+        "parent": true,
+        "units": 9381,
+        "share": 1.32,
+        "ytd": 90874,
+        "yoy": 37.3
+      },
+      {
+        "name": "Nissan",
+        "parent": true,
+        "units": 8821,
+        "share": 1.25,
+        "ytd": 128605,
+        "yoy": -1.0
+      },
+      {
+        "name": "Suzuki",
+        "parent": true,
+        "units": 8332,
+        "share": 1.18,
+        "ytd": 97218,
+        "yoy": -9.6
+      },
+      {
+        "name": "MINI",
+        "parent": false,
+        "units": 7575,
+        "share": 1.07,
+        "ytd": 83874,
+        "yoy": -7.7
+      },
+      {
+        "name": "Leapmotor",
+        "parent": true,
+        "units": 6446,
+        "share": 0.91,
+        "ytd": 62508,
+        "yoy": 211.1
+      },
+      {
+        "name": "Jeep",
+        "parent": false,
+        "units": 5368,
+        "share": 0.76,
+        "ytd": 75607,
+        "yoy": -18.1
+      },
+      {
+        "name": "Lexus",
+        "parent": false,
+        "units": 3592,
+        "share": 0.51,
+        "ytd": 35418,
+        "yoy": 5.8
+      },
+      {
+        "name": "Honda",
+        "parent": true,
+        "units": 3557,
+        "share": 0.5,
+        "ytd": 34629,
+        "yoy": 25.2
+      },
+      {
+        "name": "Porsche",
+        "parent": false,
+        "units": 3370,
+        "share": 0.48,
+        "ytd": 40616,
+        "yoy": -8.3
+      },
+      {
+        "name": "Jaguar Land Rover Group",
+        "parent": true,
+        "units": 3309,
+        "share": 0.47,
+        "ytd": 34475,
+        "yoy": -20.0
+      },
+      {
+        "name": "Land Rover",
+        "parent": false,
+        "units": 3309,
+        "share": 0.47,
+        "ytd": 34473,
+        "yoy": -20.0
+      },
+      {
+        "name": "Alfa Romeo",
+        "parent": false,
+        "units": 2173,
+        "share": 0.31,
+        "ytd": 29089,
+        "yoy": -22.8
+      },
+      {
+        "name": "Mitsubishi",
+        "parent": true,
+        "units": 1818,
+        "share": 0.26,
+        "ytd": 19435,
+        "yoy": -9.6
+      },
+      {
+        "name": "DS",
+        "parent": false,
+        "units": 1217,
+        "share": 0.17,
+        "ytd": 16711,
+        "yoy": -13.1
+      },
+      {
+        "name": "Alpine",
+        "parent": false,
+        "units": 599,
+        "share": 0.08,
+        "ytd": 7674,
+        "yoy": 37.4
+      },
+      {
+        "name": "Lancia/Chrysler",
+        "parent": false,
+        "units": 574,
+        "share": 0.08,
+        "ytd": 8146,
+        "yoy": 13.2
+      },
+      {
+        "name": "Others",
+        "parent": false,
+        "units": 407,
+        "share": 0.06,
+        "ytd": 5121,
+        "yoy": -20.8
+      },
+      {
+        "name": "Others",
+        "parent": false,
+        "units": 146,
+        "share": 0.02,
+        "ytd": 1830,
+        "yoy": -43.4
+      },
+      {
+        "name": "Jaguar",
+        "parent": false,
+        "units": 0,
+        "share": 0,
+        "ytd": 2,
+        "yoy": null
+      }
+    ],
+    "EU + EFTA + UK": [
+      {
+        "name": "Volkswagen Group",
+        "parent": true,
+        "units": 210818,
+        "share": 25.32,
+        "ytd": 2359023,
+        "yoy": -3.6
+      },
+      {
+        "name": "Stellantis",
+        "parent": true,
+        "units": 109823,
+        "share": 13.19,
+        "ytd": 1360488,
+        "yoy": 3.5
+      },
+      {
+        "name": "Volkswagen",
+        "parent": false,
+        "units": 83575,
+        "share": 10.04,
+        "ytd": 929701,
+        "yoy": -4.3
+      },
+      {
+        "name": "Renault Group",
+        "parent": true,
+        "units": 71906,
+        "share": 8.64,
+        "ytd": 857937,
+        "yoy": -4.4
+      },
+      {
+        "name": "Hyundai Group",
+        "parent": true,
+        "units": 62620,
+        "share": 7.52,
+        "ytd": 686252,
+        "yoy": -9.2
+      },
+      {
+        "name": "BMW Group",
+        "parent": true,
+        "units": 62458,
+        "share": 7.5,
+        "ytd": 657395,
+        "yoy": -0.3
+      },
+      {
+        "name": "Toyota Group",
+        "parent": true,
+        "units": 61467,
+        "share": 7.38,
+        "ytd": 618091,
+        "yoy": 4.2
+      },
+      {
+        "name": "Toyota",
+        "parent": false,
+        "units": 57208,
+        "share": 6.87,
+        "ytd": 571802,
+        "yoy": 4.4
+      },
+      {
+        "name": "Skoda",
+        "parent": false,
+        "units": 54838,
+        "share": 6.59,
+        "ytd": 588752,
+        "yoy": 5.6
+      },
+      {
+        "name": "BMW",
+        "parent": false,
+        "units": 52435,
+        "share": 6.3,
+        "ytd": 534686,
+        "yoy": 1.3
+      },
+      {
+        "name": "Mercedes-Benz",
+        "parent": true,
+        "units": 47587,
+        "share": 5.72,
+        "ytd": 447759,
+        "yoy": 7.6
+      },
+      {
+        "name": "Renault",
+        "parent": false,
+        "units": 38995,
+        "share": 4.68,
+        "ytd": 486934,
+        "yoy": 3.2
+      },
+      {
+        "name": "Audi",
+        "parent": false,
+        "units": 36677,
+        "share": 4.4,
+        "ytd": 440461,
+        "yoy": -11.3
+      },
+      {
+        "name": "Kia",
+        "parent": false,
+        "units": 36392,
+        "share": 4.37,
+        "ytd": 377078,
+        "yoy": 15.5
+      },
+      {
+        "name": "Peugeot",
+        "parent": false,
+        "units": 33587,
+        "share": 4.03,
+        "ytd": 428180,
+        "yoy": -0.1
+      },
+      {
+        "name": "Dacia",
+        "parent": false,
+        "units": 32144,
+        "share": 3.86,
+        "ytd": 360657,
+        "yoy": -12.9
+      },
+      {
+        "name": "Hyundai",
+        "parent": false,
+        "units": 26228,
+        "share": 3.15,
+        "ytd": 309174,
+        "yoy": -30.0
+      },
+      {
+        "name": "BYD",
+        "parent": true,
+        "units": 26007,
+        "share": 3.12,
+        "ytd": 234099,
+        "yoy": 127.9
+      },
+      {
+        "name": "Geely Group",
+        "parent": true,
+        "units": 25971,
+        "share": 3.12,
+        "ytd": 289128,
+        "yoy": 25.1
+      },
+      {
+        "name": "Opel/Vauxhall",
+        "parent": false,
+        "units": 24307,
+        "share": 2.92,
+        "ytd": 285110,
+        "yoy": -1.4
+      },
+      {
+        "name": "Citroen",
+        "parent": false,
+        "units": 23278,
+        "share": 2.8,
+        "ytd": 263895,
+        "yoy": 11.5
+      },
+      {
+        "name": "Chery Automobile",
+        "parent": true,
+        "units": 22668,
+        "share": 2.72,
+        "ytd": 207871,
+        "yoy": 217.5
+      },
+      {
+        "name": "Ford",
+        "parent": true,
+        "units": 22248,
+        "share": 2.67,
+        "ytd": 244938,
+        "yoy": -14.3
+      },
+      {
+        "name": "SAIC Motor",
+        "parent": true,
+        "units": 21214,
+        "share": 2.55,
+        "ytd": 230290,
+        "yoy": 32.4
+      },
+      {
+        "name": "Cupra",
+        "parent": false,
+        "units": 19505,
+        "share": 2.34,
+        "ytd": 197321,
+        "yoy": 0.7
+      },
+      {
+        "name": "Fiat",
+        "parent": false,
+        "units": 18351,
+        "share": 2.2,
+        "ytd": 240362,
+        "yoy": 24.8
+      },
+      {
+        "name": "Tesla",
+        "parent": true,
+        "units": 15430,
+        "share": 1.85,
+        "ytd": 191787,
+        "yoy": 4.0
+      },
+      {
+        "name": "Nissan",
+        "parent": true,
+        "units": 11615,
+        "share": 1.39,
+        "ytd": 180298,
+        "yoy": -0.7
+      },
+      {
+        "name": "Seat",
+        "parent": false,
+        "units": 11434,
+        "share": 1.37,
+        "ytd": 140543,
+        "yoy": -14.9
+      },
+      {
+        "name": "Mazda",
+        "parent": true,
+        "units": 11133,
+        "share": 1.34,
+        "ytd": 111975,
+        "yoy": 45.4
+      },
+      {
+        "name": "MINI",
+        "parent": false,
+        "units": 10023,
+        "share": 1.2,
+        "ytd": 122709,
+        "yoy": -7.9
+      },
+      {
+        "name": "Suzuki",
+        "parent": true,
+        "units": 9633,
+        "share": 1.16,
+        "ytd": 116517,
+        "yoy": -5.7
+      },
+      {
+        "name": "Leapmotor",
+        "parent": true,
+        "units": 7630,
+        "share": 0.92,
+        "ytd": 73297,
+        "yoy": 219.5
+      },
+      {
+        "name": "Jaguar Land Rover Group",
+        "parent": true,
+        "units": 6167,
+        "share": 0.74,
+        "ytd": 83864,
+        "yoy": -9.6
+      },
+      {
+        "name": "Land Rover",
+        "parent": false,
+        "units": 6167,
+        "share": 0.74,
+        "ytd": 83854,
+        "yoy": -9.3
+      },
+      {
+        "name": "Jeep",
+        "parent": false,
+        "units": 6029,
+        "share": 0.72,
+        "ytd": 83887,
+        "yoy": -14.5
+      },
+      {
+        "name": "Honda",
+        "parent": true,
+        "units": 4750,
+        "share": 0.57,
+        "ytd": 49779,
+        "yoy": 12.1
+      },
+      {
+        "name": "Porsche",
+        "parent": false,
+        "units": 4316,
+        "share": 0.52,
+        "ytd": 55781,
+        "yoy": -8.9
+      },
+      {
+        "name": "Lexus",
+        "parent": false,
+        "units": 4259,
+        "share": 0.51,
+        "ytd": 46289,
+        "yoy": 1.3
+      },
+      {
+        "name": "Alfa Romeo",
+        "parent": false,
+        "units": 2272,
+        "share": 0.27,
+        "ytd": 31543,
+        "yoy": -23.7
+      },
+      {
+        "name": "Mitsubishi",
+        "parent": true,
+        "units": 1940,
+        "share": 0.23,
+        "ytd": 20740,
+        "yoy": -10.1
+      },
+      {
+        "name": "DS",
+        "parent": false,
+        "units": 1253,
+        "share": 0.15,
+        "ytd": 17082,
+        "yoy": -12.0
+      },
+      {
+        "name": "Alpine",
+        "parent": false,
+        "units": 767,
+        "share": 0.09,
+        "ytd": 10346,
+        "yoy": 37.7
+      },
+      {
+        "name": "Lancia/Chrysler",
+        "parent": false,
+        "units": 574,
+        "share": 0.07,
+        "ytd": 8148,
+        "yoy": 13.2
+      },
+      {
+        "name": "Others",
+        "parent": false,
+        "units": 472,
+        "share": 0.06,
+        "ytd": 6463,
+        "yoy": -21.4
+      },
+      {
+        "name": "Others",
+        "parent": false,
+        "units": 172,
+        "share": 0.02,
+        "ytd": 2281,
+        "yoy": -42.3
+      },
+      {
+        "name": "Jaguar",
+        "parent": false,
+        "units": 0,
+        "share": 0,
+        "ytd": 10,
+        "yoy": -100
+      }
+    ]
+  }
+}

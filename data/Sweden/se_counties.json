@@ -1,0 +1,174 @@
+{
+  "year": 2026,
+  "month": 11,
+  "counties": {
+    "Stockholm county": {
+      "Petrol": 1485,
+      "Diesel": 293,
+      "BEV": 5191,
+      "Hybrid": 466,
+      "PHEV": 2072,
+      "Other": 2
+    },
+    "Uppsala county": {
+      "Petrol": 81,
+      "Diesel": 34,
+      "BEV": 362,
+      "Hybrid": 75,
+      "PHEV": 127,
+      "Other": 1
+    },
+    "Södermanland county": {
+      "Petrol": 59,
+      "Diesel": 30,
+      "BEV": 256,
+      "Hybrid": 33,
+      "PHEV": 73,
+      "Other": 1
+    },
+    "Östergötland county": {
+      "Petrol": 127,
+      "Diesel": 43,
+      "BEV": 483,
+      "Hybrid": 101,
+      "PHEV": 182,
+      "Other": 0
+    },
+    "Jönköping county": {
+      "Petrol": 145,
+      "Diesel": 37,
+      "BEV": 488,
+      "Hybrid": 66,
+      "PHEV": 171,
+      "Other": 3
+    },
+    "Kronoberg county": {
+      "Petrol": 61,
+      "Diesel": 18,
+      "BEV": 179,
+      "Hybrid": 30,
+      "PHEV": 56,
+      "Other": 0
+    },
+    "Kalmar county": {
+      "Petrol": 78,
+      "Diesel": 40,
+      "BEV": 158,
+      "Hybrid": 52,
+      "PHEV": 57,
+      "Other": 0
+    },
+    "Gotland county": {
+      "Petrol": 15,
+      "Diesel": 6,
+      "BEV": 27,
+      "Hybrid": 2,
+      "PHEV": 9,
+      "Other": 0
+    },
+    "Blekinge county": {
+      "Petrol": 34,
+      "Diesel": 15,
+      "BEV": 124,
+      "Hybrid": 33,
+      "PHEV": 40,
+      "Other": 0
+    },
+    "Skåne county": {
+      "Petrol": 628,
+      "Diesel": 260,
+      "BEV": 1396,
+      "Hybrid": 195,
+      "PHEV": 510,
+      "Other": 3
+    },
+    "Halland county": {
+      "Petrol": 97,
+      "Diesel": 37,
+      "BEV": 414,
+      "Hybrid": 49,
+      "PHEV": 123,
+      "Other": 1
+    },
+    "Västra Götaland county": {
+      "Petrol": 638,
+      "Diesel": 168,
+      "BEV": 2131,
+      "Hybrid": 328,
+      "PHEV": 837,
+      "Other": 6
+    },
+    "Värmland county": {
+      "Petrol": 88,
+      "Diesel": 35,
+      "BEV": 239,
+      "Hybrid": 58,
+      "PHEV": 95,
+      "Other": 1
+    },
+    "Örebro county": {
+      "Petrol": 115,
+      "Diesel": 33,
+      "BEV": 333,
+      "Hybrid": 37,
+      "PHEV": 300,
+      "Other": 0
+    },
+    "Västmanland county": {
+      "Petrol": 75,
+      "Diesel": 20,
+      "BEV": 223,
+      "Hybrid": 37,
+      "PHEV": 81,
+      "Other": 0
+    },
+    "Dalarna county": {
+      "Petrol": 95,
+      "Diesel": 37,
+      "BEV": 220,
+      "Hybrid": 18,
+      "PHEV": 77,
+      "Other": 2
+    },
+    "Gävleborg county": {
+      "Petrol": 97,
+      "Diesel": 32,
+      "BEV": 234,
+      "Hybrid": 56,
+      "PHEV": 64,
+      "Other": 3
+    },
+    "Västernorrland county": {
+      "Petrol": 59,
+      "Diesel": 21,
+      "BEV": 170,
+      "Hybrid": 21,
+      "PHEV": 95,
+      "Other": 2
+    },
+    "Jämtland county": {
+      "Petrol": 18,
+      "Diesel": 14,
+      "BEV": 72,
+      "Hybrid": 6,
+      "PHEV": 28,
+      "Other": 1
+    },
+    "Västerbotten county": {
+      "Petrol": 55,
+      "Diesel": 70,
+      "BEV": 215,
+      "Hybrid": 26,
+      "PHEV": 68,
+      "Other": 0
+    },
+    "Norrbotten county": {
+      "Petrol": 48,
+      "Diesel": 44,
+      "BEV": 164,
+      "Hybrid": 33,
+      "PHEV": 63,
+      "Other": 2
+    }
+  }
+}
