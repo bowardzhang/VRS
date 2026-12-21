@@ -772,7 +772,7 @@
     ],
     "total": 3770982,
     "latest_period": "Nov 2026",
-    "latest_total": 36330,
+    "latest_total": 36332,
     "brand_totals": [
       {
         "brand": "KIA",
@@ -812,7 +812,7 @@
       },
       {
         "brand": "AUDI",
-        "total": 60403
+        "total": 60405
       },
       {
         "brand": "PEUGEOT",
@@ -872,7 +872,7 @@
       },
       {
         "brand": "LAND ROVER",
-        "total": 12138
+        "total": 12140
       },
       {
         "brand": "MITSUBISHI",
@@ -892,7 +892,7 @@
       },
       {
         "brand": "LYNK & CO",
-        "total": 9189
+        "total": 9191
       },
       {
         "brand": "POLESTAR",
@@ -936,7 +936,7 @@
       },
       {
         "brand": "GEELY",
-        "total": 1510
+        "total": 1512
       },
       {
         "brand": "ADRIA",
@@ -1646,7 +1646,7 @@
     "origin_totals": [
       {
         "origin": "Germany",
-        "total": 361562
+        "total": 361564
       },
       {
         "origin": "Japan",
@@ -1674,7 +1674,7 @@
       },
       {
         "origin": "China",
-        "total": 65078
+        "total": 65082
       },
       {
         "origin": "Spain",
@@ -1682,7 +1682,7 @@
       },
       {
         "origin": "United Kingdom",
-        "total": 33249
+        "total": 33251
       },
       {
         "origin": "Italy",
@@ -1888,8 +1888,8 @@
             28773,
             27240,
             37169,
-            33313,
-            36330
+            33319,
+            36332
           ]
         }
       ],
@@ -1902,12 +1902,12 @@
       {
         "brand": "TESLA",
         "model": "MODEL Y",
-        "total": 46709
+        "total": 46708
       },
       {
         "brand": "KIA",
         "model": "PICANTO",
-        "total": 27746
+        "total": 27743
       },
       {
         "brand": "TOYOTA",
@@ -1917,7 +1917,7 @@
       {
         "brand": "TOYOTA",
         "model": "AYGO X",
-        "total": 27278
+        "total": 27279
       },
       {
         "brand": "TESLA",
@@ -1937,7 +1937,7 @@
       {
         "brand": "FORD",
         "model": "KUGA",
-        "total": 19723
+        "total": 19724
       },
       {
         "brand": "TOYOTA",
@@ -1952,7 +1952,7 @@
       {
         "brand": "VW",
         "model": "POLO",
-        "total": 18157
+        "total": 18158
       },
       {
         "brand": "PEUGEOT",
@@ -1984,12 +1984,12 @@
       "shares": [
         {
           "body": "Hatchback",
-          "total": 216007,
+          "total": 216011,
           "pct": 31.9
         },
         {
           "body": "Estate",
-          "total": 238178,
+          "total": 238182,
           "pct": 35.2
         },
         {
@@ -2022,7 +2022,7 @@
     },
     "latest": {
       "period": "Nov 2026",
-      "total": 36330,
+      "total": 36332,
       "top_brands": [
         {
           "brand": "KIA",
