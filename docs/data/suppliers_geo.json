@@ -34,14 +34,14 @@
       "label": "Netherlands",
       "flag": "🇳🇱",
       "source": "RDW",
-      "total": 1459023
+      "total": 1461892
     },
     {
       "key": "Europe",
       "label": "Europe (5)",
       "flag": "🇪🇺",
       "source": "pooled",
-      "total": 20811240
+      "total": 20814109
     }
   ],
   "dimensions": [
@@ -256,105 +256,105 @@
           ]
         },
         "Netherlands": {
-          "base_total": 1459023,
-          "classified": 1080227,
+          "base_total": 1461892,
+          "classified": 1082047,
           "coverage_pct": 74.0,
           "share": [
             {
               "brand": "Renesas",
-              "total": 276887,
+              "total": 277382,
               "share_classified": 25.63
             },
             {
               "brand": "Qualcomm",
-              "total": 275320,
+              "total": 275814,
               "share_classified": 25.49
             },
             {
               "brand": "Undisclosed",
-              "total": 191049,
-              "share_classified": 17.69
+              "total": 191280,
+              "share_classified": 17.68
             },
             {
               "brand": "Samsung",
-              "total": 112657,
-              "share_classified": 10.43
+              "total": 112996,
+              "share_classified": 10.44
             },
             {
               "brand": "None",
-              "total": 103788,
-              "share_classified": 9.61
+              "total": 103892,
+              "share_classified": 9.6
             },
             {
               "brand": "AMD",
-              "total": 71449,
+              "total": 71515,
               "share_classified": 6.61
             },
             {
               "brand": "MediaTek",
-              "total": 24670,
+              "total": 24708,
               "share_classified": 2.28
             },
             {
               "brand": "NVIDIA",
-              "total": 21431,
+              "total": 21470,
               "share_classified": 1.98
             },
             {
               "brand": "NXP",
-              "total": 2976,
+              "total": 2990,
               "share_classified": 0.28
             }
           ]
         },
         "Europe": {
-          "base_total": 20811240,
-          "classified": 17033888,
+          "base_total": 20814109,
+          "classified": 17035708,
           "coverage_pct": 81.8,
           "share": [
             {
               "brand": "Renesas",
-              "total": 5515422,
+              "total": 5515917,
               "share_classified": 32.38
             },
             {
               "brand": "Qualcomm",
-              "total": 3805485,
+              "total": 3805979,
               "share_classified": 22.34
             },
             {
               "brand": "Undisclosed",
-              "total": 3416413,
+              "total": 3416644,
               "share_classified": 20.06
             },
             {
               "brand": "Samsung",
-              "total": 1604146,
+              "total": 1604485,
               "share_classified": 9.42
             },
             {
               "brand": "NVIDIA",
-              "total": 921188,
+              "total": 921227,
               "share_classified": 5.41
             },
             {
               "brand": "None",
-              "total": 761584,
+              "total": 761688,
               "share_classified": 4.47
             },
             {
               "brand": "MediaTek",
-              "total": 540704,
+              "total": 540742,
               "share_classified": 3.17
             },
             {
               "brand": "AMD",
-              "total": 412923,
+              "total": 412989,
               "share_classified": 2.42
             },
             {
               "brand": "NXP",
-              "total": 56023,
+              "total": 56037,
               "share_classified": 0.33
             }
           ]
@@ -517,75 +517,75 @@
           ]
         },
         "Netherlands": {
-          "base_total": 1459023,
-          "classified": 1080227,
+          "base_total": 1461892,
+          "classified": 1082047,
           "coverage_pct": 74.0,
           "share": [
             {
               "brand": "Mobileye",
-              "total": 751970,
-              "share_classified": 69.61
+              "total": 753306,
+              "share_classified": 69.62
             },
             {
               "brand": "None",
-              "total": 126005,
+              "total": 126147,
               "share_classified": 11.66
             },
             {
               "brand": "Denso",
-              "total": 81162,
-              "share_classified": 7.51
+              "total": 81318,
+              "share_classified": 7.52
             },
             {
               "brand": "Tesla",
-              "total": 71449,
+              "total": 71515,
               "share_classified": 6.61
             },
             {
               "brand": "NVIDIA",
-              "total": 32653,
+              "total": 32715,
               "share_classified": 3.02
             },
             {
               "brand": "Undisclosed",
-              "total": 16988,
-              "share_classified": 1.57
+              "total": 17046,
+              "share_classified": 1.58
             }
           ]
         },
         "Europe": {
-          "base_total": 20811240,
-          "classified": 17033888,
+          "base_total": 20814109,
+          "classified": 17035708,
           "coverage_pct": 81.8,
           "share": [
             {
               "brand": "Mobileye",
-              "total": 12883112,
+              "total": 12884448,
               "share_classified": 75.63
             },
             {
               "brand": "None",
-              "total": 1260437,
+              "total": 1260579,
               "share_classified": 7.4
             },
             {
               "brand": "NVIDIA",
-              "total": 1156952,
+              "total": 1157014,
               "share_classified": 6.79
             },
             {
               "brand": "Denso",
-              "total": 836308,
+              "total": 836464,
               "share_classified": 4.91
             },
             {
               "brand": "Undisclosed",
-              "total": 484156,
+              "total": 484214,
               "share_classified": 2.84
             },
             {
               "brand": "Tesla",
-              "total": 412923,
+              "total": 412989,
               "share_classified": 2.42
             }
           ]
@@ -768,85 +768,85 @@
           ]
         },
         "Netherlands": {
-          "base_total": 1459023,
-          "classified": 1080227,
+          "base_total": 1461892,
+          "classified": 1082047,
           "coverage_pct": 74.0,
           "share": [
             {
               "brand": "Continental",
-              "total": 411063,
-              "share_classified": 38.05
+              "total": 411891,
+              "share_classified": 38.07
             },
             {
               "brand": "HL Klemove",
-              "total": 160988,
+              "total": 161192,
               "share_classified": 14.9
             },
             {
               "brand": "Denso",
-              "total": 120339,
+              "total": 120562,
               "share_classified": 11.14
             },
             {
               "brand": "Valeo",
-              "total": 120315,
-              "share_classified": 11.14
+              "total": 120437,
+              "share_classified": 11.13
             },
             {
               "brand": "Bosch",
-              "total": 99651,
+              "total": 99859,
               "share_classified": 9.23
             },
             {
               "brand": "None",
-              "total": 96119,
-              "share_classified": 8.9
+              "total": 96223,
+              "share_classified": 8.89
             },
             {
               "brand": "Veoneer/Magna",
-              "total": 71752,
+              "total": 71883,
               "share_classified": 6.64
             }
           ]
         },
         "Europe": {
-          "base_total": 20811240,
-          "classified": 17033888,
+          "base_total": 20814109,
+          "classified": 17035708,
           "coverage_pct": 81.8,
           "share": [
             {
               "brand": "Continental",
-              "total": 8481680,
+              "total": 8482508,
               "share_classified": 49.79
             },
             {
               "brand": "Bosch",
-              "total": 2429861,
+              "total": 2430069,
               "share_classified": 14.26
             },
             {
               "brand": "Valeo",
-              "total": 1913458,
+              "total": 1913580,
               "share_classified": 11.23
             },
             {
               "brand": "HL Klemove",
-              "total": 1534120,
+              "total": 1534324,
               "share_classified": 9.01
             },
             {
               "brand": "Denso",
-              "total": 1232243,
+              "total": 1232466,
               "share_classified": 7.23
             },
             {
               "brand": "None",
-              "total": 953627,
+              "total": 953731,
               "share_classified": 5.6
             },
             {
               "brand": "Veoneer/Magna",
-              "total": 488899,
+              "total": 489030,
               "share_classified": 2.87
             }
           ]
@@ -933,37 +933,37 @@
           "penetration_pct": 0.218
         },
         "Netherlands": {
-          "base_total": 1459023,
-          "classified": 2034,
+          "base_total": 1461892,
+          "classified": 2045,
           "coverage_pct": 0.1,
           "share": [
             {
               "brand": "Luminar",
-              "total": 1492,
-              "share_classified": 73.35
+              "total": 1502,
+              "share_classified": 73.45
             },
             {
               "brand": "Valeo",
-              "total": 542,
-              "share_classified": 26.65
+              "total": 543,
+              "share_classified": 26.55
             }
           ],
-          "penetration_pct": 0.139
+          "penetration_pct": 0.14
         },
         "Europe": {
-          "base_total": 20811240,
-          "classified": 26345,
+          "base_total": 20814109,
+          "classified": 26356,
           "coverage_pct": 0.1,
           "share": [
             {
               "brand": "Valeo",
-              "total": 19031,
-              "share_classified": 72.24
+              "total": 19032,
+              "share_classified": 72.21
             },
             {
               "brand": "Luminar",
-              "total": 7314,
-              "share_classified": 27.76
+              "total": 7324,
+              "share_classified": 27.79
             }
           ],
           "penetration_pct": 0.127
