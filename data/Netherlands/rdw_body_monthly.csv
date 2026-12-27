@@ -119,7 +119,7 @@ year,month,body,count
 2026,8,Convertible,78
 2026,8,Coupé,56
 2026,9,Estate,11844
-2026,9,Hatchback,11584
+2026,9,Hatchback,11585
 2026,9,MPV,11464
 2026,9,Sedan,2046
 2026,9,Other,198
@@ -132,7 +132,7 @@ year,month,body,count
 2026,10,Other,238
 2026,10,Convertible,61
 2026,10,Coupé,38
-2026,11,Estate,13046
+2026,11,Estate,13049
 2026,11,MPV,11312
 2026,11,Hatchback,10578
 2026,11,Sedan,1178
